@@ -464,7 +464,8 @@ body.is-tech-detail-open {
   padding: clamp(28px, 4vw, 56px) 0 clamp(56px, 8vw, 104px);
   background: var(--bg);
   color: var(--text);
-  overflow: visible;
+  /* Staggered icon rows may exceed the viewport, but must not widen the page. */
+  overflow: hidden;
 }
 
 .project-icon-pyramid-section[hidden] {
