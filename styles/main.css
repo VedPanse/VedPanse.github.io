@@ -376,6 +376,8 @@ body.is-tech-detail-open {
   align-items: center;
   justify-content: center;
   padding: 40px 24px;
+  /* Contain the cover-scale image without changing the sticky scroll container. */
+  overflow: hidden;
 }
 
 .work-stage {
