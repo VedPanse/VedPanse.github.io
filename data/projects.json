@@ -1,6 +1,25 @@
 {
   "projects": [
     {
+      "name": "Huddle",
+      "accent": "#ff7f6e",
+      "description": "is a cross-platform collaborative whiteboard that connects nearby devices over Bluetooth, with no Wi-Fi or mobile data needed.",
+      "longTitle": "Huddle: one shared canvas for nearby collaboration, powered entirely by Bluetooth.",
+      "details": "Huddle brings drawing, notes, photos, file sharing, and games to a shared canvas across Android, iOS, and desktop. Built with Kotlin Multiplatform and Compose Multiplatform, it uses Bluetooth for discovery, invitations, and live collaboration without a cloud service. Shared canvas rules coordinate edits and per-person undo, while local storage preserves private drafts and shared archives.",
+      "url": "https://github.com/VedPanse/Huddle",
+      "stack": [
+        "Kotlin",
+        "Jetpack Compose",
+        "Android",
+        "Swift"
+      ],
+      "focus": [
+        "Bluetooth collaboration",
+        "Local-first canvas systems",
+        "Cross-platform shared UI"
+      ]
+    },
+    {
       "name": "Shardwise",
       "accent": "#ff375f",
       "description": "is a deterministic sharding and execution engine for scalable, coordinated agent workloads.",
