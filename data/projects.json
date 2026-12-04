@@ -22,18 +22,17 @@
     {
       "name": "Shardwise",
       "accent": "#ff375f",
-      "description": "is a deterministic sharding and execution engine for scalable, coordinated agent workloads.",
-      "longTitle": "Shardwise: deterministic workload decomposition and coordinated execution for large-scale agent systems.",
-      "details": "Shardwise partitions complex workloads into explicit, deterministic shards with defined coordination and retry semantics. It exposes shard-level observability, latency tracking, and failure recovery mechanisms to ensure predictable behavior under load. Designed to support agentic systems that require controlled parallelism rather than opportunistic concurrency.",
+      "description": "is a Rust prototype for dependency-aware distributed AI and data-processing workflows, with durable recovery as its design goal.",
+      "longTitle": "ShardWise: building toward fault-tolerant execution of long-running task graphs on hardware you own.",
+      "details": "ShardWise currently accepts jobs through a Rust API, queues them in memory, and exposes status and health endpoints. Dependency scheduling is implemented and tested. Worker dispatch, consensus, and replicated storage are not yet integrated, so jobs remain queued and are lost on server restart. The planned architecture pairs Rust coordination with Python task execution and replicated metadata and artifacts for recovery.",
       "url": "https://github.com/VedPanse/shardwise",
       "stack": [
-        "Go",
         "Rust"
       ],
       "focus": [
-        "Deterministic concurrency",
-        "Distributed execution",
-        "Predictable scaling"
+        "Dependency-aware scheduling",
+        "Distributed execution prototypes",
+        "Durable workflow recovery"
       ]
     },
     {
@@ -61,19 +60,17 @@
     {
       "name": "Friday",
       "accent": "#bf5af2",
-      "description": "is a multimodal agent orchestration system focused on persistent memory, tool execution, and workflow completion.",
-      "longTitle": "Friday: structured multimodal agent orchestration with persistent context and cross-tool execution.",
-      "details": "Friday explores the gap between single-turn LLM responses and sustained autonomous workflows. It integrates multimodal inputs (text, voice, images), structured memory, and tool invocation under explicit orchestration loops. Rather than wrapping APIs, the system models long-horizon task decomposition, state persistence, and recovery from execution failure—treating agent behavior as a systems problem, not a prompt problem.",
+      "description": "is a local-first macOS AI assistant with a native SwiftUI interface, personal context, and screen-aware answers.",
+      "longTitle": "Friday: a native macOS assistant for personal context, local memory, and deciding what to focus on next.",
+      "details": "Friday combines resizable SwiftUI islands with a Home focus dashboard, local Calendar and Mail context, persistent preferences, and an explicit screen-aware prompt interface. It supports OpenAI-backed responses when configured and an Apple Foundation Models fallback when available. Widgets and local notifications surface suggested next steps; Friday currently recommends actions rather than autonomously changing calendars, tasks, or email.",
       "url": "https://github.com/VedPanse/Friday",
       "stack": [
-        "Swift",
-        "Python",
-        "Google Cloud Platform"
+        "Swift"
       ],
       "focus": [
-        "Agent control loops",
-        "Persistent memory systems",
-        "Long-horizon task execution"
+        "Native macOS interfaces",
+        "Local personal memory",
+        "Screen-aware assistance"
       ]
     },
     {
@@ -134,9 +131,9 @@
     {
       "name": "Strata",
       "accent": "#ff9f0a",
-      "description": "is a unified personal data layer that aggregates, structures, and exposes cross-platform user context.",
-      "longTitle": "Strata: structured personal data aggregation and context modeling for intelligent assistants.",
-      "details": "Strata consolidates data from fragmented ecosystems into a unified, structured representation that agents can query and act upon. It focuses on building a consistent user context layer across services, enabling personalized automation and long-term memory. The system reframes personal data as a queryable substrate for intelligent systems.",
+      "description": "is a cross-platform personal assistant that brings calendars, email, tasks, health data, and alerts into one AI-powered feed.",
+      "longTitle": "Strata: one personal dashboard across Google and Apple services, built with Kotlin Multiplatform.",
+      "details": "Strata brings calendars, email, tasks, health data, and important alerts into a unified daily briefing. It combines multi-account Google and Apple integrations with AI summaries, cross-device sync, and offline access across Android, iOS, and desktop. The project was built as a Kotlin Multiplatform Contest 2025 submission.",
       "url": "https://github.com/VedPanse/Strata",
       "stack": [
         "Kotlin",
@@ -145,9 +142,9 @@
         "Jetpack Compose"
       ],
       "focus": [
-        "Data modeling",
-        "Personal context systems",
-        "Cross-platform integration"
+        "Unified personal dashboard",
+        "Cross-service integrations",
+        "Cross-platform personal assistance"
       ]
     },
     {
@@ -155,7 +152,7 @@
       "accent": "#bf5af2",
       "description": "is the fastest code editor I have built: a keyboard-first terminal IDE with an embedded editor, shell, AI workflow pane, rendered previews, and live project awareness.",
       "longTitle": "Veditor: a brutally fast terminal-native code editor with embedded shell, AI execution, README rendering, theming, and project-aware workflows.",
-      "details": "Veditor is a terminal-native code editor designed for speed, directness, and systems-level control. It combines an embedded Neovim editor, an integrated shell, a project tree, Codex-driven editing, rendered README previews, markdown-aware chat rendering, persistent session restore, accent and neon mood theming, and live project updates when files change. The goal is not to imitate a browser IDE, but to make code navigation, execution, editing, and AI-assisted iteration feel immediate inside a single low-latency interface.",
+      "details": "Veditor is a terminal-native code editor designed for speed, directness, and systems-level control. It combines an embedded Neovim editor, an integrated shell, a project tree, Codex-driven editing, image, PDF, notebook, and README previews, markdown-aware chat rendering, persistent session restore, accent and neon mood theming, and live project updates when files change. The goal is not to imitate a browser IDE, but to make code navigation, execution, editing, and AI-assisted iteration feel immediate inside a single low-latency interface.",
       "url": "https://github.com/VedPanse/veditor",
       "stack": [
         "Rust"
@@ -237,9 +234,9 @@
     {
       "name": "Pulse",
       "accent": "#32ade6",
-      "description": "is an offline mesh networking and spatial localization system for device-to-device coordination in constrained environments.",
-      "longTitle": "Pulse: decentralized mesh networking and spatial awareness for resilient, infrastructure-free communication.",
-      "details": "Pulse enables devices to communicate and localize without internet connectivity by forming dynamic mesh networks. It combines signal-based proximity estimation with distributed coordination to support emergency response and navigation scenarios. The system explores how spatial awareness and communication can emerge from decentralized device interactions.",
+      "description": "is an offline mobile app that analyzes nearby radio-signal patterns to infer probable device presence in low-visibility environments.",
+      "longTitle": "Pulse: privacy-preserving nearby presence detection for responders and civilians, built with Kotlin Multiplatform.",
+      "details": "Pulse explores how short-range radio signals can help infer probable nearby device presence when visibility and connectivity are limited. It evaluates signal persistence, stability, clustering, and motion over time rather than relying on a single ping. Built for Android and iOS with Kotlin Multiplatform, the app is designed to operate offline without identifying individuals.",
       "url": "https://github.com/VedPanse/Pulse",
       "stack": [
         "Kotlin",
@@ -248,9 +245,9 @@
         "Swift"
       ],
       "focus": [
-        "Mesh networking",
-        "Decentralized systems",
-        "Spatial localization"
+        "Nearby presence inference",
+        "Temporal radio-signal analysis",
+        "Offline mobile systems"
       ]
     },
     {
@@ -275,9 +272,9 @@
     {
       "name": "OrbitFM",
       "accent": "#5e5ce6",
-      "description": "is a local-first desktop system for real-time ISS tracking, pass prediction, and audio capture of amateur radio downlinks.",
-      "longTitle": "OrbitFM: a real-time orbital tracking and radio capture system for ISS pass prediction and listen-only signal recording.",
-      "details": "OrbitFM is a local-first desktop application that combines orbital mechanics, real-time tracking, and audio processing into a unified system for monitoring the International Space Station. It computes ISS position using TLE data and SGP4 propagation, predicts overhead passes based on user location, and manages live audio capture during pass windows. The system is designed with strict separation between tracking, scheduling, and audio pipelines, enabling reliable operation and future integration with SDR hardware. Features such as pre-roll audio buffering, deterministic pass prediction, and offline-first operation reflect a focus on correctness, robustness, and systems-level design.",
+      "description": "is a desktop app for real-time ISS tracking, pass prediction, and audio recording, with future SDR reception in mind.",
+      "longTitle": "OrbitFM: local ISS tracking and pass prediction with a modular audio-recording pipeline.",
+      "details": "OrbitFM computes ISS position from TLE data using SGP4 propagation, predicts overhead passes, and schedules notifications around pass windows. Its audio pipeline supports manual recording with a five-second pre-roll buffer. The current version uses tone, file, or microphone sources; direct SDR radio reception is a planned integration. Cached orbital data supports offline tracking.",
       "url": "https://github.com/VedPanse/orbitfm",
       "stack": [
         "Rust",
