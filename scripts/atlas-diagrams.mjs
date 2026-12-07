@@ -55,6 +55,15 @@ function route(id, d) {
   return `<path id="${id}" class="flow-route" d="${d}" fill="none"/><g data-traveler="${id}" class="traveler"><rect x="-7" y="-5" width="14" height="10" fill="${B}" stroke="none"/></g>`;
 }
 function boxOutput() { return `<rect x="265" y="353" width="170" height="72" fill="var(--diagram-paper, #fff)"/><text x="283" y="397">Suggestion pipeline</text>`; }
+function nightSky() {
+  return `<g stroke="#c3caff"><path d="M315 85l42-31 49 46 58-39 45 45" stroke-dasharray="3 7"/><circle cx="450" cy="123" r="106" stroke-dasharray="2 9"/><path d="M340 123h220m-110-110v220" stroke-dasharray="2 9"/></g>${[[315,85],[357,54],[406,100],[464,61],[509,106],[265,73],[566,157],[367,162],[535,31]].map(([x,y],i)=>`<g data-personal-star="${i}" transform="translate(${x} ${y})"><path d="M-4 0h8M0-4v8"/><circle r="1.5" fill="${B}"/></g>`).join("")}<circle cx="531" cy="77" r="27" fill="var(--diagram-paper, #fff)"/><path d="M537 51q-25 29 5 50"/><circle cx="519" cy="68" r="4"/><circle cx="527" cy="88" r="3"/>`;
+}
+function telescope(x,y) {
+  return `<g transform="translate(${x} ${y})"><path d="M0 5v30m-7 0h14M0 28l-67 132M0 28l57 132M0 28l7 132M-42 112h78"/><circle r="12" fill="var(--diagram-paper, #fff)"/><g data-telescope><path d="M-65 5L55-115 82-88-38 32z" fill="var(--diagram-paper, #fff)"/><ellipse cx="69" cy="-102" rx="20" ry="9" transform="rotate(45 69 -102)" fill="${B}"/><path d="M-58 13l22 22m-12-11-26 26-11-11 26-26M-11-46l27 27M-3-30 0-9"/><path d="M-29-25 49-103" stroke="#a2afff"/></g></g>`;
+}
+function openBook() {
+  return `<g><path d="M75 423l70 15 71-15v61l-71 15-70-15z" fill="var(--diagram-paper, #fff)"/><path d="M145 438v61M88 442l43 10m-43 6 43 10m28-16 43-10m-43 26 43-10"/></g>`;
+}
 const diagrams = {
   ...archiveDiagrams,
   boot(id) {
@@ -133,8 +142,11 @@ const diagrams = {
   writing(id) {
     return `<path d="M110 125l193 24 195-25v275l-195 23-193-23z" fill="var(--diagram-paper, #fff)"/><path d="M303 149v273M110 399l-13 15 206 27 208-29-13-13M97 414v15l206 27 208-29v-15" fill="none"/><path d="M140 174l132 16m-132 18l132 16m-132 18l132 16m-132 18l132 16m-132 18l132 16m-132 18l132 16M334 188l131-16m-131 50l131-16m-131 50l131-16m-131 50l131-16m-131 50l131-16m-131 50l131-16" stroke="#bdc4fa"/><path data-draw-stroke d="M140 174l132 16" stroke-width="2"/><path data-draw-stroke d="M140 208l132 16" stroke-width="2"/><path data-draw-stroke d="M140 242l132 16" stroke-width="2"/><path data-draw-stroke d="M334 188l131-16" stroke-width="2"/><path data-draw-stroke d="M334 222l131-16" stroke-width="2"/>`;
   },
-  personal() {
-    return `<g class="terminal"><path d="M111 95h300l-15 221H96z" fill="var(--diagram-paper, #fff)"/><path d="M411 95l72 40-13 220-74-39M96 316l300 0 74 39-330 28-44-67M140 383l330-28v20l-330 29z" fill="none"/><path d="M134 123h245l-11 161H122z" fill="${B}" stroke="none"/><text x="151" y="166" fill="white" stroke="none" class="terminal-text">ELIZA&gt;</text><text x="150" y="199" fill="white" stroke="none" class="terminal-text" data-terminal-line>Hello.</text><text x="150" y="233" fill="white" stroke="none" class="terminal-text" data-terminal-line>How do you do?</text>${Array.from({ length: 4 }, (_, r) => `<path d="M${130 + r * 7} ${332 + r * 12}h${245 + r * 5}"/>`).join("")}<path d="M160 324l20 49m15-49l20 47m15-47l20 45m15-45l20 43m15-43l20 41m15-41l20 39"/></g><g transform="translate(455 418)"><circle r="47" fill="var(--diagram-paper, #fff)"/><path d="M-25-40Q35 0 25 40M-31-34Q26 0 19 42"/><path d="M-27-35l8-1m-4 8l8-1m-4 8l8-1m-3 8l8-1m-4 8l8-1m-5 8l8-1m-5 8l8-1m-5 8l8-1m-7 8l8-1"/></g>`;
+  portrait(id) {
+    return `${nightSky()}<path d="M54 380h342l193 65H172zM172 445v23l417-1v-22M75 388v115m490-38v38" stroke="#a2afff"/><g><path d="M76 193h225l-12 154H64z" fill="var(--diagram-paper, #fff)"/><path d="M91 211h192l-9 113H82z"/><path d="M93 233h40m-40 20h90m-90 20h63m-63 20h108M226 232h37m-39 20h35m-37 20h35"/><path d="M64 347l225 0 52 38-230 19zM111 404l230-19v11l-230 20zM167 347v26m35-26v26"/></g>${telescope(434,291)}${openBook()}${chip(287,477,85)}<g transform="translate(549 478)"><circle r="24" fill="var(--diagram-paper, #fff)"/><path d="M-11-21Q12 0 7 23M-16-18Q7 0 2 23"/></g>${route(id + "-code", "M250 280V340H335V425")}`;
+  },
+  personal(id) {
+    return `${nightSky()}${telescope(362,315)}${openBook()}<path d="M87 500h450" stroke="#c3caff"/><path id="${id}-orbit" d="M300 125C300 20 575 20 575 125S300 230 300 125" stroke="none"/><g data-traveler="${id}-orbit"><circle r="4" fill="${B}" stroke="none"/></g>`;
   },
 };
 export function diagram(kind = "memory", id = "diagram") {
@@ -156,7 +168,8 @@ export function diagram(kind = "memory", id = "diagram") {
     terrain: "An aircraft route above selectively loaded terrain tiles",
     evidence: "Selected agent history and current actions supplied to a safety monitor",
     navigation: "PointNav: repeated visits around an obstacle, loop detection from trajectory history, and a new route to the goal",
-    personal: "An ELIZA terminal and a cricket ball",
+    personal: "A telescope, books, a moon, and a stylized star field",
+    portrait: "A personal workbench with a terminal, processor, books, cricket ball, and telescope beneath the night sky",
     writing: "An open notebook with draft lines",
     robotics:
       "Firmware capabilities routed through a Raspberry Pi to a robot gripper",

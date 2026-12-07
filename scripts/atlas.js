@@ -41,6 +41,12 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const wide = matchMedia("(min-width: 800px)");
 const routeCache = new WeakMap();
 function positionTravelers(root, progress) {
+  root.querySelectorAll("[data-telescope]").forEach(tube => {
+    tube.setAttribute("transform", `rotate(${reduced.matches ? 0 : Math.sin(progress * Math.PI * 2) * 4})`);
+  });
+  root.querySelectorAll("[data-personal-star]").forEach((star,i) => {
+    star.style.opacity = reduced.matches ? "1" : String(.45 + .55 * (1 + Math.sin(progress * Math.PI * 2 + i)) / 2);
+  });
   const phase = reduced.matches ? 2 : Math.min(2, Math.floor(clamp(progress) * 3));
   root.querySelectorAll("[data-diagram-phase]").forEach(group => {
     const phases = group.dataset.diagramPhase.split(",").map(Number);

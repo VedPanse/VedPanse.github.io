@@ -222,7 +222,7 @@ video {
 }
 .hero-copy {
   padding-inline-start: 28px;
-  border-inline-start: 1px solid var(--ink);
+  border-inline-start: 0;
 }
 .hero-copy h1 {
   font-size: clamp(82px, 8.5vw, 130px);
