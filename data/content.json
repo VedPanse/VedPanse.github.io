@@ -1,6 +1,6 @@
 {
   "name": "Ved Panse",
-  "headline": "I build ideas all the",
-  "headlineAccent": "way to production.",
-  "about": "I'm a senior at the University of California, San Diego, studying Maths-Computer Science and Data Science and a former Software Engineering Intern at Apple. I'm interested in distributed systems and AI infrastructure. I like to participate in fast-paced coding sessions (which is why you'll find me doing a lot of hackathons). In my free time, you'll usually find me at WongAvery Library trying to boot a simulated IBM 7094 to run ELIZA or learning COBOL for no practical reason."
+  "headline": "Demanding software.",
+  "headlineAccent": "Limited hardware.",
+  "about": "I grew up in Aurangabad, India, and now study Mathematics\u2013Computer Science and Data Science at UC San Diego, graduating in June 2027. I build systems that make demanding software run on limited hardware, from offline terrain rendering at Falcon Eye to on-device keyboard infrastructure at Apple. My current work explores AI accelerator runtimes with BHive, distributed execution with Shardwise, and agent monitoring at UC San Diego."
 }
