@@ -63,6 +63,7 @@ const allRecords = [...site.projects, ...site.experience];
 const stackLabel = (p) =>
   `<p class="eyebrow stack-label">${esc(p.stack?.length ? p.stack.join(" · ") : p.advisor || p.category)}</p>`;
 const personalText = `<p>I grew up in Aurangabad, India. I study Mathematics–Computer Science and Data Science at the University of California and expect to graduate in June 2027.</p><p>My work focuses on embedded systems, distributed execution, and AI accelerator runtimes. I’m interested in how scheduling and data movement affect performance when compute, memory, and latency are constrained.</p>`;
+const interestsText = `<p>${esc(site.interests)}</p>`;
 const writingSummaries = {
   "where-from-where-to":
     "My interests in infrastructure, AI, graphics, and hardware.",
@@ -121,7 +122,7 @@ const writingBand = moreBand("writing", "/writing.html", [
   ["My own UI language", "An early attempt at multiplatform UI.", "/blog.html?post=dsl-failing"]
 ]);
 const homepage = `<section class="atlas-hero" id="top"><div class="container"><div class="hero-grid"><div class="hero-copy">${tag("Systems engineering")}<h1>Ved Panse.</h1><h2>Heavy software.<br>Limited compute.</h2><p class="hero-intro">${esc(site.intro)}</p><p class="hero-meta">Mathematics–Computer Science + Data Science<br>University of California · Class of 2027</p></div><div class="hero-figure" data-animated-graphic>${diagram("memory", "hero")}</div></div></div></section>
-<section class="about-section page-section" id="about"><span id="icon-columns"></span><div class="container"><div class="about-grid"><div><h2>About me.</h2><div class="about-figure" data-animated-graphic>${diagram("personal", "about")}</div></div><div class="about-copy">${personalText}<p>I’m currently building BHive and Shardwise and working on agent monitoring with Prof. Babak Salimi.</p>${link(site.resume, "View résumé")}</div></div>${awards}</div></section>
+<section class="about-section page-section" id="about"><span id="icon-columns"></span><div class="container"><div class="about-grid"><div><h2>About me.</h2><div class="about-figure" data-animated-graphic>${diagram("personal", "about")}</div></div><div class="about-copy">${personalText}<p>I’m currently building BHive and Shardwise and working on agent monitoring with Prof. Babak Salimi.</p>${interestsText}${link(site.resume, "View résumé")}</div></div>${awards}</div></section>
 <section class="work-story page-section" id="projects" data-scroll-story><div class="container"><div class="section-heading"><h2>Projects.</h2></div>${storyBlock(mainProjects, "projects")}</div></section>${projectBand}
 <section class="experience-section page-section" id="experience" data-scroll-story><span id="work"></span><div class="container"><div class="section-heading experience-heading"><h2>Experience.</h2></div>${storyBlock(mainExperience, "experience")}</div></section>${experienceBand}
 <section class="research-section page-section" id="research" data-scroll-story><div class="container"><div class="section-heading"><h2>Research.</h2><div class="research-introduction"><p>I study how agents use context to assess behavior and recover when their actions stop making progress.</p><p>My work spans history selection for safety monitors and navigation evaluation for embodied agents. I build the evaluation infrastructure, test specific interventions, and report what the experiments support—including negative results.</p></div></div>${storyBlock(site.research, "research", true)}</div></section>${researchBand}
@@ -230,7 +231,7 @@ fs.writeFileSync(
   "about.html",
   page(
     "About",
-    `<section class="page-title container"><h1>About me.</h1></section><section class="container about-grid standalone-about"><div class="about-figure" data-animated-graphic>${diagram("personal", "about-page")}</div><div class="about-copy">${personalText}${link(site.resume, "View résumé")}</div></section><section class="container">${awards}</section>`,
+    `<section class="page-title container"><h1>About me.</h1></section><section class="container about-grid standalone-about"><div class="about-figure" data-animated-graphic>${diagram("personal", "about-page")}</div><div class="about-copy">${personalText}${interestsText}${link(site.resume, "View résumé")}</div></section><section class="container">${awards}</section>`,
   ),
 );
 // Retain the established article URLs and Markdown readers while replacing their surrounding shell.

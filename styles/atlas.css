@@ -106,7 +106,7 @@ video {
   z-index: 30;
 }
 .header-inner {
-  min-height: 90px;
+  min-height: var(--nav-height);
   border-bottom: 1px solid var(--ink);
   display: flex;
   align-items: center;
@@ -1158,7 +1158,7 @@ video {
     width: calc(100% - 64px);
   }
   .header-inner {
-    min-height: 82px;
+    min-height: var(--nav-height);
     gap: 25px;
   }
   .atlas-header nav {
@@ -1405,7 +1405,7 @@ video {
     scroll-padding-top: 20px;
   }
   .header-inner {
-    min-height: 72px;
+    min-height: var(--nav-height);
   }
   .wordmark {
     font-size: 28px;
@@ -1429,7 +1429,7 @@ video {
     display: none;
     position: absolute;
     inset-inline: 0;
-    top: 72px;
+    top: var(--nav-height);
     background: var(--paper);
     padding: 25px 25px 35px;
     border-bottom: 1px solid var(--ink);
@@ -2259,7 +2259,7 @@ video {
     grid-column: 1/-1;
   }
   .project-index > a {
-    min-height: 90px;
+    min-height: var(--nav-height);
   }
   .project-index .index-stack {
     max-width: 240px;
@@ -2404,19 +2404,19 @@ video {
 }
 
 /* Keep navigation and reading graphics in separate sticky layers. */
-:root { --nav-height: 90px; }
+:root { --nav-height: 64px; }
 .atlas-header { position: sticky; top: 0; background: var(--paper); }
 html { scroll-padding-top: calc(var(--nav-height) + 24px); }
 .detail-visual { top: calc(var(--nav-height) + 20px); }
 .detail-visual-frame .atlas-diagram { height: min(30svh, 320px); }
 .article-story-sticky { top: calc(var(--nav-height) + 20px); }
-@media (max-width: 999px) { :root { --nav-height: 82px; } }
+@media (max-width: 999px) { :root { --nav-height: 64px; } }
 @media (max-width: 799px) {
   .detail-visual, .mobile-story-figure { top: var(--nav-height); }
   .detail-visual-frame .atlas-diagram { height: 250px; }
 }
 @media (max-width: 700px) {
-  :root { --nav-height: 72px; }
+  :root { --nav-height: 60px; }
   .article-story-sticky { top: var(--nav-height); }
 }
 
