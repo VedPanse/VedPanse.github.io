@@ -2,15 +2,15 @@
   {
     "tabLabel": "Apple",
     "title": "Apple",
-    "description": "Worked in Swift and Objective-C on an on-device context engine for Smart Autocomplete and Actions, including request prioritization, cancellation, and context lifetime. Also shipped keyboard fixes for iPhone and iPad.",
+    "description": "Built cross-app context retention infrastructure in Objective-C and Swift, enabling context-aware keyboard suggestions and actions through XPC-based daemons.",
     "stats": [
       {
-        "value": "60–80 ms",
-        "label": "response budget for the suggestion pipeline"
+        "value": "~2 sec",
+        "label": "end-to-end latency"
       },
       {
-        "value": "On-device",
-        "label": "context storage, retrieval, and eviction"
+        "value": "Cross-App",
+        "label": "context retention for keyboard intelligence"
       }
     ],
     "visual": {
@@ -21,7 +21,7 @@
   {
     "tabLabel": "Falcon Eye",
     "title": "Falcon Eye",
-    "description": "Co-founded an aircraft synthetic-vision project and built terrain compression and tiling for offline rendering at 30 FPS on an STM32H745I-DISCO board.",
+    "description": "Architected and optimized a real-time synthetic vision stack for low-visibility flight, delivering deterministic 3D terrain reconstruction on constrained avionics hardware.",
     "stats": [
       {
         "value": "$1.2M",

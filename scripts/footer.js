@@ -2,9 +2,9 @@ const FOOTER_SECTIONS = [
   {
     title: "Explore",
     links: [
-      { label: "About", href: "index.html#about" },
+      { label: "About", href: "index.html#icon-columns" },
       { label: "Projects", href: "index.html#projects" },
-      { label: "Work", href: "index.html#projects" },
+      { label: "Work", href: "index.html#work" },
       { label: "Current Focus", href: "index.html#current-focus" },
     ],
   },
@@ -13,7 +13,7 @@ const FOOTER_SECTIONS = [
     links: [
       { label: "Research", href: "index.html#research" },
       { label: "Blogs", href: "index.html#blogs" },
-      { label: "Case Studies", href: "index.html#projects" },
+      { label: "Case Studies", href: "index.html#work" },
     ],
   },
   {
@@ -28,9 +28,9 @@ const FOOTER_SECTIONS = [
   {
     title: "Built For",
     links: [
-      { label: "Systems Engineering", href: "index.html#projects" },
+      { label: "Product Engineering", href: "index.html#projects" },
       { label: "Intelligent Systems", href: "index.html#research" },
-      { label: "Embedded Systems", href: "index.html#projects" },
+      { label: "Software Craft", href: "index.html#work" },
     ],
   },
 ];
@@ -87,7 +87,7 @@ export const initFooter = () => {
   footer.innerHTML = `
     <div class="site-footer-inner">
       <p class="site-footer-note">
-        Systems engineering, research, and useful detours. Work and writing by Ved Panse.
+        Product engineering, intelligent systems, research, and writing from Ved Panse.
       </p>
       <div class="site-footer-grid">
         ${FOOTER_SECTIONS.map(renderSection).join("")}

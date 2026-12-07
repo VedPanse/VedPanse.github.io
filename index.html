@@ -1,771 +1,563 @@
 <!doctype html>
-<html lang="en" data-type="software" data-radius="sharp" data-motion>
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Ved Panse — Systems, from the ground up.</title>
-    <meta
-      name="description"
-      content="Ved Panse is a UC San Diego student working on embedded systems, on-device software, distributed execution, and AI accelerator runtimes."
-    />
-    <meta name="page-type" content="software" />
-    <meta name="site-kind" content="software" />
-    <meta name="theme-color" content="#f8f9fb" />
-    <link rel="canonical" href="https://vedpanse.com/" />
-    <meta property="og:type" content="website" />
-    <meta
-      property="og:title"
-      content="Ved Panse — Systems, from the ground up."
-    />
-    <meta
-      property="og:description"
-      content="Embedded systems, on-device software, distributed execution, and AI accelerator runtimes. Work and writing by Ved Panse."
-    />
-    <meta property="og:image" content="https://vedpanse.com/assets/share.png" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href="assets/design/favicon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;450;500;550;600;650;700&family=Geist+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="styles/portfolio.css" />
-    <link rel="stylesheet" href="assets/design/motion/motion.css" />
-    <script>
-      document.documentElement.classList.add("m-enter");
-      setTimeout(
-        () => document.documentElement.classList.add("m-enter-done"),
-        700,
-      );
-    </script>
-  </head>
-  <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <header class="header">
-      <a class="wordmark" href="#top"
-        >Ved Panse<span class="brand-dot">.</span></a
-      >
-      <nav aria-label="Primary" id="navigation">
-        <a href="#projects">Work</a><a href="#research">Research</a
-        ><a href="#blogs">Writing</a><a href="#about">About</a>
-      </nav>
-      <a
-        class="resume-link"
-        href="https://docs.google.com/document/d/1ZDx0G4urf-0tMZrS09Mm1j1v2rxYkVUnz44sVbKMg_E/edit?tab=t.0"
-        >Résumé <span aria-hidden="true">↗</span></a
-      ><button
-        class="menu-button"
-        aria-expanded="false"
-        aria-controls="navigation"
-      >
-        Menu
-      </button>
-    </header>
-    <main id="main">
-      <section class="hero" id="top" data-enter>
-        <div class="wrap">
-          <p class="eyebrow">Ved Panse / Systems engineer</p>
-          <h1>Demanding software.<br /><span>Limited hardware.</span></h1>
-          <p class="hero__lead">
-            I build the systems that bring them together.
-          </p>
-          <p class="hero-intro">
-            Mathematics–Computer Science &amp; Data Science at UC San Diego.<br />Previously
-            at Apple. Currently exploring AI accelerator runtimes.
-          </p>
-          <div class="btn-row">
-            <a class="btn btn--primary" href="#projects"
-              >See my work <span aria-hidden="true">↓</span></a
-            ><a class="link" href="#about"
-              >A little about me <span aria-hidden="true">↗</span></a
-            >
-          </div>
-          <div
-            class="hero-art"
-            aria-label="Layers of my work, from silicon through runtimes to intelligent systems"
-            role="img"
-          >
-            <div class="layer layer-top">
-              <span class="layer-index">03</span><span>Intelligence</span
-              ><small>Agents · Context · Evaluation</small><i></i>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Ved Panse</title>
+        <meta
+            name="description"
+            content="Ved Panse is a product engineer and AI builder creating polished software experiences across web, mobile, and intelligent systems."
+        />
+        <meta name="author" content="Ved Panse" />
+        <meta
+            name="keywords"
+            content="Ved Panse, product engineer, AI builder, software engineer, app developer, UX, product design, machine learning"
+        />
+        <meta name="robots" content="index, follow" />
+        <meta name="theme-color" content="#f5f5f7" />
+        <meta name="color-scheme" content="light dark" />
+        <script>
+            try {
+                document.documentElement.dataset.theme =
+                    localStorage.getItem("theme") || "light";
+            } catch (error) {
+                document.documentElement.dataset.theme = "light";
+            }
+        </script>
+
+        <meta property="og:type" content="website" />
+        <meta
+            property="og:title"
+            content="Ved Panse | Product Engineer & AI Builder"
+        />
+        <meta
+            property="og:description"
+            content="Product engineer and AI builder crafting high-quality software and intelligent systems."
+        />
+        <meta property="og:image" content="img.png" />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta
+            name="twitter:title"
+            content="Ved Panse | Product Engineer & AI Builder"
+        />
+        <meta
+            name="twitter:description"
+            content="Product engineer and AI builder crafting high-quality software and intelligent systems."
+        />
+        <meta name="twitter:image" content="img.png" />
+        <link rel="icon" href="img.png" />
+        <link rel="stylesheet" href="styles/app.css" />
+        <link rel="stylesheet" href="styles/main.css?v=contained-scroll-animation" />
+    </head>
+
+    <body>
+        <header class="site-header">
+            <nav class="global-nav" aria-label="Primary">
+                <div class="nav-inner">
+                    <a
+                        class="nav-logo"
+                        href="#"
+                        aria-label="Home"
+                        data-content="name"
+                        >Ved Panse</a
+                    >
+                    <div class="nav-links">
+                        <a href="#icon-columns">About</a>
+                        <a href="#projects">Projects</a>
+                        <a href="#work">Work</a>
+                        <a href="#research">Research</a>
+                        <a href="#blogs">Blogs</a>
+                        <a href="#current-focus">Current Focus</a>
+                    </div>
+                    <div class="nav-icons">
+                        <a
+                            class="nav-resume-button"
+                            href="https://docs.google.com/document/d/1ZDx0G4urf-0tMZrS09Mm1j1v2rxYkVUnz44sVbKMg_E/edit?tab=t.0"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Resume"
+                            >Resume</a
+                        >
+                        <button
+                            class="theme-toggle"
+                            type="button"
+                            data-theme-toggle
+                            aria-label="Switch to light theme"
+                        >
+                            <svg
+                                class="theme-icon theme-icon--sun"
+                                viewBox="0 0 24 24"
+                                aria-hidden="true"
+                                focusable="false"
+                            >
+                                <circle cx="12" cy="12" r="4.5" />
+                                <line x1="12" y1="1.5" x2="12" y2="4" />
+                                <line x1="12" y1="20" x2="12" y2="22.5" />
+                                <line x1="1.5" y1="12" x2="4" y2="12" />
+                                <line x1="20" y1="12" x2="22.5" y2="12" />
+                                <line x1="4.2" y1="4.2" x2="6.1" y2="6.1" />
+                                <line x1="17.9" y1="17.9" x2="19.8" y2="19.8" />
+                                <line x1="4.2" y1="19.8" x2="6.1" y2="17.9" />
+                                <line x1="17.9" y1="6.1" x2="19.8" y2="4.2" />
+                            </svg>
+                            <svg
+                                class="theme-icon theme-icon--moon"
+                                viewBox="0 0 24 24"
+                                aria-hidden="true"
+                                focusable="false"
+                            >
+                                <path
+                                    d="M15.5 4.5c-3.9 0-7 3.1-7 7 0 3.3 2.2 6.1 5.3 6.8 3.4.7 6.8-1 8.2-4.1-2.8.7-5.7-.1-7.4-2-1.7-1.9-2-4.7-.8-6.7-.6-.1-1.1-.2-1.7-.2z"
+                                />
+                            </svg>
+                        </button>
+                        <button
+                            class="nav-search"
+                            type="button"
+                            data-search-toggle
+                            aria-label="Open search"
+                        >
+                            <svg
+                                viewBox="0 0 24 24"
+                                aria-hidden="true"
+                                focusable="false"
+                            >
+                                <circle cx="11" cy="11" r="6.5" />
+                                <line x1="16" y1="16" x2="21" y2="21" />
+                            </svg>
+                        </button>
+                        <button
+                            class="nav-toggle"
+                            type="button"
+                            data-nav-toggle
+                            aria-label="Open menu"
+                            aria-expanded="false"
+                        >
+                            <span class="nav-toggle-line"></span>
+                            <span class="nav-toggle-line"></span>
+                            <span class="nav-toggle-line"></span>
+                        </button>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <div class="nav-drawer" data-nav-drawer aria-hidden="true">
+            <div class="nav-drawer-inner nav-drawer-links" aria-label="Mobile">
+                <a href="#icon-columns">About</a>
+                <a href="#projects">Projects</a>
+                <a href="#work">Work</a>
+                <a href="#research">Research</a>
+                <a href="#blogs">Blogs</a>
+                <a href="#current-focus">Current Focus</a>
             </div>
-            <div class="layer layer-mid">
-              <span class="layer-index">02</span><span>Runtime</span
-              ><small>Scheduling · Memory · Recovery</small><i></i>
-            </div>
-            <div class="layer layer-base">
-              <span class="layer-index">01</span><span>Hardware</span
-              ><small>Embedded · On-device · Accelerators</small><i></i>
-            </div>
-            <div class="art-rule"></div>
-            <span class="art-note">Every layer matters.</span>
-          </div>
-          <div class="hero-bottom">
-            <span>Based in San Diego, California</span
-            ><span>Scroll to explore <span aria-hidden="true">↓</span></span>
-          </div>
         </div>
-      </section>
-      <section id="projects" class="section work-section">
-        <div class="wrap">
-          <span id="work"></span>
-          <div class="section-head">
-            <div>
-              <p class="eyebrow">01 / Selected work</p>
-              <h2>From terrain to silicon.</h2>
-            </div>
-            <p>
-              Different systems. The same question:<br />what does it take to
-              make this work?
-            </p>
-          </div>
-          <article class="feature feature-falcon">
-            <div class="feature-copy">
-              <p class="eyebrow">Co-founder &amp; lead systems engineer</p>
-              <h3>Falcon Eye</h3>
-              <p class="feature-dek">
-                A view ahead.<br />Without a connection.
-              </p>
-              <p>
-                I built the terrain compression and tiling pipeline for an
-                offline aircraft synthetic-vision system. Only the tiles needed
-                for the current view are loaded and decompressed.
-              </p>
-              <div class="fact-pair">
-                <div>
-                  <strong>30 <small>FPS</small></strong
-                  ><span>on an STM32H745I-DISCO</span>
-                </div>
-                <div>
-                  <strong>40+ <small>GB</small></strong
-                  ><span>of source terrain data</span>
-                </div>
-              </div>
-              <a
-                class="link"
-                href="work-blog.html?post=falcon-eye-synthetic-vision"
-                >Read the engineering story <span aria-hidden="true">↗</span></a
-              >
-            </div>
-            <div class="terrain-visual">
-              <img
-                src="assets/design/falcon-eye.jpg"
-                srcset="
-                  assets/design/falcon-eye-small.jpg  600w,
-                  assets/design/falcon-eye.jpg       1200w
-                "
-                sizes="(max-width: 850px) 85vw, 44vw"
-                alt="Falcon Eye application running on a laptop"
-                width="1200"
-                height="900"
-                loading="lazy"
-              />
-            </div>
-          </article>
-          <article class="feature feature-apple">
-            <div class="feature-copy">
-              <p class="eyebrow">
-                Apple / Software engineering intern / Summer 2026
-              </p>
-              <h3>Keyboard Infrastructure</h3>
-              <p class="feature-dek">A lot happens<br />between keystrokes.</p>
-              <p>
-                At Apple, I worked in Swift and Objective-C on an on-device
-                context engine for Smart Autocomplete and Actions: request
-                prioritization, cancellation, and context lifetime. I also
-                shipped keyboard fixes for iPhone and iPad.
-              </p>
-              <p class="technical-note">
-                A pipeline with roughly 60–80 milliseconds to respond.
-              </p>
-              <a
-                class="link"
-                href="https://docs.google.com/document/d/1ZDx0G4urf-0tMZrS09Mm1j1v2rxYkVUnz44sVbKMg_E/edit?tab=t.0"
-                >Read my résumé <span aria-hidden="true">↗</span></a
-              >
-            </div>
-            <div class="keyboard-visual" aria-hidden="true">
-              <div class="context-lines">
-                <span></span><span></span><span></span>
-              </div>
-              <div class="context-chip">Context, on device.</div>
-              <div class="keys">
-                <span>Q</span><span>W</span><span>E</span><span>R</span
-                ><span>T</span><span>Y</span><span>A</span><span>S</span
-                ><span>D</span><span>F</span><span>G</span><span>H</span
-                ><span>Z</span><span>X</span><span>C</span><span>V</span
-                ><span>B</span><span>N</span>
-              </div>
-              <div class="key-space"></div>
-            </div>
-          </article>
-          <div class="project-pair">
-            <article class="project-card card bhive">
-              <div class="chip-visual" aria-hidden="true">
-                <div class="chip-core">B<span>HIVE</span></div>
-                <div class="chip-pins"></div>
-              </div>
-              <div class="project-copy">
-                <p class="eyebrow">AI accelerator runtimes / In progress</p>
-                <h3>BHive</h3>
-                <p>
-                  A hardware-agnostic platform for programmable AI accelerators.
-                  An early milestone: bringing up a bare-metal guest through
-                  TF-A, U-Boot, and the Bao hypervisor.
-                </p>
-                <details>
-                  <summary>
-                    Inside the project <span aria-hidden="true">+</span>
-                  </summary>
-                  <p>
-                    I’m exploring where workloads run, what data needs to move,
-                    and how to understand the tradeoffs when moving the same
-                    workload between different kinds of hardware.
-                  </p>
-                </details>
-              </div>
-            </article>
-            <article class="project-card card shardwise">
-              <div class="dag-visual" aria-hidden="true">
-                <svg viewBox="0 0 500 250">
-                  <g fill="none" stroke="#b0bed5" stroke-width="1.5">
-                    <path
-                      d="M100 125L250 55L400 125M100 125L250 195L400 125M250 55V195"
+
+        <div class="search-overlay" data-search-overlay aria-hidden="true">
+            <div
+                class="search-panel"
+                role="dialog"
+                aria-modal="true"
+                aria-label="Site search"
+            >
+                <div class="search-input-row">
+                    <svg
+                        class="search-icon"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                        focusable="false"
+                    >
+                        <circle cx="11" cy="11" r="6.5" />
+                        <line x1="16" y1="16" x2="21" y2="21" />
+                    </svg>
+                    <input
+                        type="search"
+                        placeholder="Search vedpanse.com"
+                        data-search-input
                     />
-                  </g>
-                  <g fill="#fff" stroke="#91a8cc">
-                    <rect x="65" y="90" width="70" height="70" rx="16" />
-                    <rect x="215" y="20" width="70" height="70" rx="16" />
-                    <rect x="215" y="160" width="70" height="70" rx="16" />
-                    <rect x="365" y="90" width="70" height="70" rx="16" />
-                  </g>
-                  <g fill="#185adb">
-                    <circle cx="100" cy="125" r="8" />
-                    <circle cx="250" cy="55" r="8" />
-                    <circle cx="250" cy="195" r="8" />
-                    <circle cx="400" cy="125" r="8" />
-                  </g>
-                </svg>
-              </div>
-              <div class="project-copy">
-                <p class="eyebrow">Distributed systems / Rust</p>
-                <h3>Shardwise</h3>
-                <p>
-                  A fault-tolerant distributed execution engine with DAG-based
-                  scheduling, replicated metadata, leader election, and task
-                  recovery.
-                </p>
-                <a class="link" href="https://github.com/VedPanse/shardwise"
-                  >View the repository <span aria-hidden="true">↗</span></a
-                >
-              </div>
-            </article>
-          </div>
-          <article class="daemon-row">
-            <div>
-              <p class="eyebrow">Robotics / TreeHacks 2026</p>
-              <h3>Daemon</h3>
+                </div>
+                <div class="search-recommendations" data-search-results>
+                    <p class="search-kicker" data-search-kicker>Quick Links</p>
+                    <ul data-search-list>
+                        <li>
+                            <a href="#projects" data-search-item
+                                >Selected Projects</a
+                            >
+                        </li>
+                        <li>
+                            <a href="#projects" data-search-item
+                                >Project Archive</a
+                            >
+                        </li>
+                        <li><a href="#work" data-search-item>Work</a></li>
+                        <li>
+                            <a href="#research" data-search-item
+                                >Research Updates</a
+                            >
+                        </li>
+                        <li>
+                            <a href="#blogs" data-search-item>Blog Posts</a>
+                        </li>
+                    </ul>
+                    <p class="search-empty" data-search-empty hidden>
+                        No results found.
+                    </p>
+                </div>
             </div>
-            <p>
-              A robot that discovers newly attached hardware through firmware
-              capability manifests. A Raspberry Pi 4B executes plans using the
-              capabilities available.
-            </p>
-            <a class="link" href="https://github.com/Sachin-dot-py/Daemon"
-              >View the repository ↗</a
+        </div>
+
+        <main>
+            <section class="hero" aria-labelledby="hero-title">
+                <div class="hero-inner">
+                    <div class="hero-icon" aria-hidden="true">
+                        <img src="img.png" alt="" />
+                    </div>
+                    <p class="hero-eyebrow" data-content="name">Ved Panse</p>
+                    <h2 id="hero-title">
+                        <span data-content="headline"
+                            >I build ideas all the</span
+                        >
+                        <span data-content="headlineAccent"
+                            >way to production.</span
+                        >
+                    </h2>
+                    <div class="icon-band" aria-label="Languages">
+                        <div class="icon-columns" id="icon-columns"></div>
+                    </div>
+                    <div
+                        class="tech-detail-shell"
+                        data-tech-detail-shell
+                        hidden
+                    >
+                        <article
+                            class="tech-detail-card"
+                            data-tech-detail-card
+                            aria-live="polite"
+                            role="dialog"
+                            aria-modal="true"
+                            aria-label="Technology details"
+                        >
+                            <div class="tech-detail-card__content">
+                                <div class="tech-detail-card__header">
+                                    <div
+                                        class="tech-detail-card__icon"
+                                        aria-hidden="true"
+                                    >
+                                        <img data-tech-icon alt="" />
+                                    </div>
+                                    <h3
+                                        class="tech-detail-card__title"
+                                        data-tech-title
+                                    >
+                                        Select a technology
+                                    </h3>
+                                </div>
+                                <p
+                                    class="tech-detail-card__description"
+                                    data-tech-description
+                                >
+                                    Click a tech icon to see which featured
+                                    projects use it.
+                                </p>
+                                <div
+                                    class="tech-detail-card__projects"
+                                    data-tech-projects
+                                ></div>
+                            </div>
+                            <button
+                                class="project-back-close tech-detail-card__close"
+                                type="button"
+                                data-tech-close
+                                aria-label="Close technology details"
+                            ></button>
+                        </article>
+                    </div>
+                    <p class="about-paragraph" data-content="about"></p>
+                </div>
+            </section>
+
+            <section
+                class="project-icon-pyramid-section"
+                aria-label="Project icons"
+                data-project-icon-pyramid
+                hidden
             >
-          </article>
-          <details class="archive">
-            <summary>
-              More things I’ve built <span aria-hidden="true">+</span>
-            </summary>
-            <div class="archive-grid">
-              <article>
-                <h3>Huddle</h3>
-                <p>
-                  A cross-platform collaborative whiteboard that connects nearby
-                  devices over Bluetooth, with no Wi-Fi or mobile data needed.
-                </p>
-                <p class="stack">Kotlin / Jetpack Compose / Android / Swift</p>
-                <a class="link" href="https://github.com/VedPanse/Huddle"
-                  >View project ↗</a
+                <div class="project-icon-pyramid" data-project-icon-grid></div>
+            </section>
+
+            <section
+                id="projects"
+                class="projects-section"
+                aria-labelledby="projects-carousel-title"
+            >
+                <div class="projects-showcase-inner">
+                    <div class="projects-showcase-header">
+                        <h2 id="projects-carousel-title">
+                            Projects. Built systems.
+                        </h2>
+                        <div
+                            class="projects-showcase-controls"
+                            role="group"
+                            aria-label="Project carousel navigation"
+                        >
+                            <button
+                                class="projects-showcase-control"
+                                type="button"
+                                data-project-prev
+                                aria-label="Scroll project cards left"
+                            >
+                                <span aria-hidden="true">&#8592;</span>
+                            </button>
+                            <button
+                                class="projects-showcase-control"
+                                type="button"
+                                data-project-next
+                                aria-label="Scroll project cards right"
+                            >
+                                <span aria-hidden="true">&#8594;</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="projects-carousel"
+                    aria-label="Project carousel"
                 >
-              </article>
-              <article>
-                <h3>Friday</h3>
-                <p>
-                  A local-first macOS AI assistant with a native SwiftUI
-                  interface, personal context, and screen-aware answers.
-                </p>
-                <p class="stack">Swift</p>
-                <a class="link" href="https://github.com/VedPanse/Friday"
-                  >View project ↗</a
+                    <article
+                        class="project-card project-card--placeholder"
+                        aria-hidden="true"
+                    >
+                        <div class="project-card-placeholder">
+                            <div class="project-card-placeholder__copy">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                            <div class="project-card-placeholder__icons">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <div
+                    class="projects-controls"
+                    role="group"
+                    aria-label="Project carousel controls"
                 >
-              </article>
-              <article>
-                <h3>Ion</h3>
-                <p>
-                  A real-time hardware blueprinting system that infers
-                  connectivity graphs and renders live 3D wiring models.
-                </p>
-                <p class="stack">Rust / Tauri / React / HTML</p>
-                <a class="link" href="https://youtu.be/sX_8WW7cI7I"
-                  >View project ↗</a
-                >
-              </article>
-              <article>
-                <h3>JavelinLang</h3>
-                <p>
-                  A declarative GUI programming language that compiles
-                  Python-based UI definitions into native applications using
-                  LLVM.
-                </p>
-                <p class="stack">Python / LLVM / Rust</p>
-              </article>
-              <article>
-                <h3>Rocket Avionics</h3>
-                <p>
-                  A flight software system for real-time telemetry, control, and
-                  data acquisition developed for the Rocket Propulsion
-                  Laboratory.
-                </p>
-                <p class="stack">C++</p>
-              </article>
-              <article>
-                <h3>Strata</h3>
-                <p>
-                  A cross-platform agent runtime for email, calendar, reminders,
-                  and external services, with semantic tool selection and
-                  dependency-ordered workflows.
-                </p>
-                <p class="stack">Kotlin / Python / Android / Jetpack Compose</p>
-                <a class="link" href="https://github.com/VedPanse/Strata"
-                  >View project ↗</a
-                >
-              </article>
-              <article>
-                <h3>Veditor</h3>
-                <p>
-                  The fastest code editor I have built: a keyboard-first
-                  terminal IDE with an embedded editor, shell, AI workflow pane,
-                  rendered previews, and live project awareness.
-                </p>
-                <p class="stack">Rust</p>
-                <a class="link" href="https://github.com/VedPanse/veditor"
-                  >View project ↗</a
-                >
-              </article>
-              <article>
-                <h3>Smart Wild</h3>
-                <p>
-                  A real-time wildlife and roadside hazard detection platform
-                  that combines live computer vision and deterrent systems to
-                  improve public safety.
-                </p>
-                <p class="stack">Go / Flutter / SQL / Dart</p>
-                <a class="link" href="https://github.com/VedPanse/smart-wild"
-                  >View project ↗</a
-                >
-              </article>
-              <article>
-                <h3>Arc</h3>
-                <p>
-                  An AI-native task understanding and orchestration layer that
-                  converts natural language into structured, executable plans.
-                </p>
-                <p class="stack">
-                  Kotlin / Jetpack Compose / Android / Google Cloud Platform
-                </p>
-              </article>
-              <article>
-                <h3>Tool Registry</h3>
-                <p>
-                  A structured capability index that enables agents to discover,
-                  reason about, and reliably invoke external tools.
-                </p>
-                <p class="stack">
-                  Go / Java Springboot / Java / Amazon Web Services
-                </p>
-              </article>
-              <article>
-                <h3>Pulse</h3>
-                <p>
-                  An offline mobile app that analyzes nearby radio-signal
-                  patterns to infer probable device presence in low-visibility
-                  environments.
-                </p>
-                <p class="stack">Kotlin / Jetpack Compose / Android / Swift</p>
-                <a class="link" href="https://github.com/VedPanse/Pulse"
-                  >View project ↗</a
-                >
-              </article>
-              <article>
-                <h3>Balance</h3>
-                <p>
-                  A financial optimization engine that computes optimal payment
-                  strategies across credit cards to maximize rewards and
-                  minimize cost.
-                </p>
-                <p class="stack">Kotlin / Jetpack Compose / Swift / Android</p>
-                <a class="link" href="https://github.com/VedPanse/balance"
-                  >View project ↗</a
-                >
-              </article>
-              <article>
-                <h3>OrbitFM</h3>
-                <p>
-                  A desktop app for real-time ISS tracking, pass prediction, and
-                  audio recording, with future SDR reception in mind.
-                </p>
-                <p class="stack">Rust / Tauri / React / TypeScript</p>
-                <a class="link" href="https://github.com/VedPanse/orbitfm"
-                  >View project ↗</a
-                >
-              </article>
-              <article>
-                <h3>Sentinel</h3>
-                <p>
-                  An intelligent task observer that monitors web content and
-                  automatically completes tasks using semantic similarity
-                  matching.
-                </p>
-                <p class="stack">Java / Java Springboot / Python / Flask</p>
-                <a class="link" href="https://github.com/VedPanse/sentinel"
-                  >View project ↗</a
-                >
-              </article>
-            </div>
-          </details>
-        </div>
-      </section>
-      <section class="section research-section" id="research">
-        <div class="wrap">
-          <div class="section-head">
-            <div>
-              <p class="eyebrow">02 / Research</p>
-              <h2>Understanding the failures.</h2>
-            </div>
-            <p>How agents navigate, recover,<br />and get evaluated.</p>
-          </div>
-          <div class="research-grid">
-            <article>
-              <p class="eyebrow">UC San Diego / Sep 2026–present</p>
-              <h3>DeepTrace</h3>
-              <p class="research-dek">
-                Does more history<br />make a better monitor?
-              </p>
-              <p>
-                I studied whether access to an agent’s past actions helps a
-                monitor identify unsafe behavior. I implemented a history
-                selector and ran controlled ablations to test when the extra
-                context helped.
-              </p>
-              <div class="finding">
-                <span>What we found</span>
-                <p>
-                  In our controlled evaluation, the selector showed no advantage
-                  over the baseline.
-                </p>
-              </div>
-              <p class="advisor">With Prof. Babak Salimi</p>
-            </article>
-            <article>
-              <p class="eyebrow">UC San Diego Q-Lab / Mar–Jun 2026</p>
-              <h3>SimWorld</h3>
-              <p class="research-dek">
-                Getting an agent<br />out of its own loop.
-              </p>
-              <p>
-                I explored how navigation agents recover when they get stuck:
-                reward shaping for revisits and stillness, trajectory history to
-                detect loops, and replanning when the agent stops making
-                progress.
-              </p>
-              <div class="finding">
-                <span>The engineering problem</span>
-                <p>
-                  Turn a history of repeated mistakes into a useful signal for
-                  the next action.
-                </p>
-              </div>
-              <p class="advisor">
-                With Prof. Lianhui Qin, Murray Kang &amp; Xiaokang Ye
-              </p>
-            </article>
-          </div>
-          <details class="archive">
-            <summary>
-              Research notebook <span aria-hidden="true">+</span>
-            </summary>
-            <div class="note-list">
-              <a class="note-link" href="research.html?post=affordance-learning"
-                ><span>Affordance Learning for Embodied AI</span
-                ><span aria-hidden="true">↗</span></a
-              ><a class="note-link" href="research.html?post=embodied-ai-schema"
-                ><span>Why Embodied AI Needs an Internal Body Schema</span
-                ><span aria-hidden="true">↗</span></a
-              ><a
-                class="note-link"
-                href="research.html?post=making-multimodal-agents"
-                ><span>Multi-modal agents with faster browser automation</span
-                ><span aria-hidden="true">↗</span></a
-              ><a class="note-link" href="research.html?post=multimodal-agents"
-                ><span>From Multimodal Models to Multimodal Agents</span
-                ><span aria-hidden="true">↗</span></a
-              ><a class="note-link" href="research.html?post=vla-cv-reduction"
-                ><span>Vision-Language-Action Models Deepdive</span
-                ><span aria-hidden="true">↗</span></a
-              ><a
-                class="note-link"
-                href="research.html?post=workflow-automation-api-calling"
-                ><span>API service learning for efficient tool calling</span
-                ><span aria-hidden="true">↗</span></a
-              ><a class="note-link" href="research.html?post=world-models"
-                ><span>Why AI Agents Need World Models</span
-                ><span aria-hidden="true">↗</span></a
-              >
-            </div>
-          </details>
-        </div>
-      </section>
-      <section
-        class="section about-section"
-        id="about"
-        data-moment="word-highlight"
-      >
-        <div class="wrap">
-          <span id="icon-columns"></span>
-          <p class="eyebrow">03 / A little context</p>
-          <h2 class="mo-wh__text">
-            I keep coming back to what it takes to make a system work when
-            <strong>compute, memory, and latency are tight.</strong>
-          </h2>
-          <div class="about-grid">
-            <p class="about-lead">
-              I grew up in Aurangabad, India.<br />Now I’m at UC San Diego,<br />following
-              the question down the stack.
-            </p>
-            <div>
-              <p>
-                I’m double-majoring in Mathematics–Computer Science and Data
-                Science, graduating in June 2027. Falcon Eye got me thinking
-                about memory. Apple made every millisecond matter. Now, with
-                BHive and Shardwise, I’m exploring the decisions runtimes make
-                about where and when work runs.
-              </p>
-              <p>
-                Outside of that, there’s cricket, competitive problem solving,
-                and the occasional detour into an IBM 7094 simulator just to run
-                ELIZA. I’ve also tried learning COBOL for no practical reason.
-                All of it makes sense in my head.
-              </p>
-              <a class="link" href="blog.html?post=hi-im-ved"
-                >Read the longer introduction ↗</a
-              >
-            </div>
-          </div>
-          <div class="distinctions">
-            <h3>Along the way</h3>
-            <div>
-              <p>
-                <strong>1st</strong
-                ><span>U.S. Cybersecurity Challenge<small>2024</small></span>
-              </p>
-              <p>
-                <strong>4th</strong
-                ><span
-                  >Kotlin Multiplatform Contest<small
-                    >International · 2025</small
-                  ></span
-                >
-              </p>
-              <p>
-                <strong>7th / 60</strong
-                ><span
-                  >ICPC Southern California Regional<small
-                    >Team · 2026</small
-                  ></span
-                >
-              </p>
-              <p>
-                <strong>2nd</strong
-                ><span>UC San Diego Integration Bee<small>2024</small></span>
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section class="section writing-section" id="blogs">
-        <div class="wrap">
-          <div class="section-head">
-            <div>
-              <p class="eyebrow">04 / Writing</p>
-              <h2>Some useful detours.</h2>
-            </div>
-            <p>Build logs, open questions,<br />and things I’m overthinking.</p>
-          </div>
-          <div class="writing-grid">
-            <article class="writing-card card">
-              <a
-                class="m-zoom"
-                href="blog.html?post=where-from-where-to"
-                aria-label="Read Software Engineering: Where From, Where To?"
-                ><img
-                  src="assets/design/where-to.jpg"
-                  alt=""
-                  loading="lazy"
-                  width="600"
-                  height="400"
-              /></a>
-              <div>
-                <p class="eyebrow">Career</p>
-                <h3>
-                  <a href="blog.html?post=where-from-where-to"
-                    >Software Engineering: Where From, Where To?</a
-                  >
-                </h3>
-                <p>
-                  Reflections on infrastructure, AI, systems design, graphics,
-                  and the search for the kind of engineer I want to become.
-                </p>
-              </div>
-            </article>
-            <article class="writing-card card">
-              <a
-                class="m-zoom"
-                href="blog.html?post=ibm-7094"
-                aria-label="Read I booted an IBM 7094 and ran ELIZA"
-                ><img
-                  src="assets/design/ibm7094.jpg"
-                  alt=""
-                  loading="lazy"
-                  width="600"
-                  height="400"
-              /></a>
-              <div>
-                <p class="eyebrow">Build Log</p>
-                <h3>
-                  <a href="blog.html?post=ibm-7094"
-                    >I booted an IBM 7094 and ran ELIZA</a
-                  >
-                </h3>
-                <p>
-                  I spent my weekend getting yelled at by a 1960s mainframe
-                  simulator until it finally ran a therapist program.
-                </p>
-              </div>
-            </article>
-            <article class="writing-card card">
-              <a
-                class="m-zoom"
-                href="blog.html?post=the-big-room"
-                aria-label="Read I met the CIA Director in shorts"
-                ><img
-                  src="assets/design/uscc.jpg"
-                  alt=""
-                  loading="lazy"
-                  width="600"
-                  height="400"
-              /></a>
-              <div>
-                <p class="eyebrow">Life</p>
-                <h3>
-                  <a href="blog.html?post=the-big-room"
-                    >I met the CIA Director in shorts</a
-                  >
-                </h3>
-                <p>
-                  I flew to D.C. after placing first internationally at USCC and
-                  accidentally dressed like I was going to Chipotle.
-                </p>
-              </div>
-            </article>
-          </div>
-          <details class="archive">
-            <summary>All writing <span aria-hidden="true">+</span></summary>
-            <div class="note-list">
-              <a class="note-link" href="blog.html?post=competitive-coding"
-                ><span
-                  >Competitive Coding Has Been Weirdly Important For Me</span
-                ><span aria-hidden="true">↗</span></a
-              ><a class="note-link" href="blog.html?post=cricket"
-                ><span>Winning the DY Patil Cricket Tournament</span
-                ><span aria-hidden="true">↗</span></a
-              ><a class="note-link" href="blog.html?post=dsl-failing"
-                ><span>I tried to invent my own UI language</span
-                ><span aria-hidden="true">↗</span></a
-              ><a class="note-link" href="blog.html?post=hi-im-ved"
-                ><span>Hi, I&#x27;m Ved.</span
-                ><span aria-hidden="true">↗</span></a
-              ><a class="note-link" href="blog.html?post=ibm-7094"
-                ><span>I booted an IBM 7094 and ran ELIZA</span
-                ><span aria-hidden="true">↗</span></a
-              ><a class="note-link" href="blog.html?post=optical-computing"
-                ><span
-                  >Why I’m Becoming Increasingly Interested in Optical
-                  Computing</span
-                ><span aria-hidden="true">↗</span></a
-              ><a class="note-link" href="blog.html?post=the-big-room"
-                ><span>I met the CIA Director in shorts</span
-                ><span aria-hidden="true">↗</span></a
-              ><a class="note-link" href="blog.html?post=where-from-where-to"
-                ><span>Software Engineering: Where From, Where To?</span
-                ><span aria-hidden="true">↗</span></a
-              >
-            </div>
-          </details>
-        </div>
-      </section>
-      <section class="section now-section" id="current-focus">
-        <div class="wrap">
-          <p class="eyebrow">Now / December 2026</p>
-          <h2>One layer deeper.</h2>
-          <div class="now-grid">
-            <p>
-              I’m working on AI accelerator runtimes with BHive, distributed
-              execution with Shardwise, and agent monitoring at UC San Diego.
-            </p>
-            <div>
-              <p>
-                And, because it’s December,
-                <a
-                  class="link"
-                  href="https://github.com/VedPanse/advent-of-code-2026"
-                  >Advent of Code in C++</a
-                >. Usually I reach for Kotlin. This year I’m making things
-                interesting.
-              </p>
-              <p>Also enjoying my last year of college while it lasts.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-    <footer id="contact">
-      <div class="wrap">
-        <p class="eyebrow">Keep in touch</p>
-        <h2>There’s more to build.</h2>
-        <div class="footer-links">
-          <a class="link" href="mailto:vpanse@ucsd.edu">Email me ↗</a
-          ><a class="link" href="https://github.com/VedPanse">GitHub ↗</a
-          ><a class="link" href="https://www.linkedin.com/in/vedpanse/"
-            >LinkedIn ↗</a
-          ><a
-            class="link"
-            href="https://docs.google.com/document/d/1ZDx0G4urf-0tMZrS09Mm1j1v2rxYkVUnz44sVbKMg_E/edit?tab=t.0"
-            >Read my résumé ↗</a
-          >
-        </div>
-        <div class="footer-bottom">
-          <a href="#top" class="wordmark">Ved Panse.</a
-          ><span>© 2026 · Made with care in San Diego.</span
-          ><a href="#top">Back to top ↑</a>
-        </div>
-      </div>
-    </footer>
-    <script type="module" src="scripts/portfolio.js"></script>
-    <script type="module" src="assets/design/motion/motion.js"></script>
-    <script type="module" src="assets/design/moments/moments.js"></script>
-  </body>
+                    <div class="projects-indicator" aria-hidden="true">
+                        <div class="projects-dots"></div>
+                    </div>
+                    <button
+                        class="projects-toggle"
+                        type="button"
+                        data-carousel-toggle
+                        aria-pressed="true"
+                        aria-label="Pause autoplay"
+                    ></button>
+                </div>
+            </section>
+
+            <section
+                id="work"
+                class="work-archive-section"
+                aria-labelledby="work-title"
+            >
+                <div class="work-showcase-inner">
+                    <div class="work-showcase-header">
+                        <h2 id="work-title">Work Experience. Real impact.</h2>
+                        <div
+                            class="work-showcase-controls"
+                            role="group"
+                            aria-label="Work experience carousel controls"
+                        >
+                            <button
+                                class="work-showcase-control"
+                                type="button"
+                                data-work-prev
+                                aria-label="Scroll work cards left"
+                            >
+                                <span aria-hidden="true">&#8592;</span>
+                            </button>
+                            <button
+                                class="work-showcase-control"
+                                type="button"
+                                data-work-next
+                                aria-label="Scroll work cards right"
+                            >
+                                <span aria-hidden="true">&#8594;</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div
+                        class="work-showcase-rail"
+                        aria-label="Work experience cards"
+                        data-work-rail
+                    >
+                        <article
+                            class="work-rail-card work-rail-card--placeholder"
+                            aria-hidden="true"
+                        >
+                            <div class="work-rail-media"></div>
+                            <div class="work-rail-copy">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                        </article>
+                        <article
+                            class="work-rail-card work-rail-card--placeholder"
+                            aria-hidden="true"
+                        >
+                            <div class="work-rail-media"></div>
+                            <div class="work-rail-copy">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section
+                id="writing"
+                class="work-section writing-section scroll-transition-section"
+                aria-labelledby="writing-title"
+            >
+                <div class="work-sticky">
+                    <div class="work-stage">
+                        <div class="work-visual" aria-hidden="true">
+                            <img
+                                src="assets/generated/banners/work/jetbrains.webp"
+                                alt=""
+                                loading="lazy"
+                                decoding="async"
+                            />
+                        </div>
+                        <div class="work-text">
+                            <h2 id="writing-title">
+                                <span
+                                    >Ideas, experiments, and stories from
+                                    building intelligent systems</span
+                                >
+                            </h2>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section
+                id="research"
+                class="research-section"
+                aria-labelledby="research-title"
+            >
+                <div class="research-inner">
+                    <h2 id="research-title">Research</h2>
+                    <div class="editorial-feed">
+                        <div
+                            class="editorial-hero-rail"
+                            data-research-hero
+                        >
+                            <article
+                                class="editorial-hero-card editorial-card--placeholder"
+                                aria-hidden="true"
+                            ></article>
+                        </div>
+                        <div
+                            class="editorial-mini-grid"
+                            data-research-grid
+                        >
+                            <article
+                                class="editorial-mini-card editorial-card--placeholder"
+                                aria-hidden="true"
+                            ></article>
+                            <article
+                                class="editorial-mini-card editorial-card--placeholder"
+                                aria-hidden="true"
+                            ></article>
+                        </div>
+                    </div>
+                    <button
+                        class="editorial-load-more"
+                        type="button"
+                        data-research-load-more
+                    >
+                        <span class="editorial-load-more-label">Load more</span>
+                        <span
+                            class="editorial-load-more-icon"
+                            aria-hidden="true"
+                        >
+                            <svg viewBox="0 0 14 14" focusable="false">
+                                <path d="M4.25 2.5 8.75 7l-4.5 4.5" />
+                            </svg>
+                        </span>
+                    </button>
+                </div>
+            </section>
+
+            <section
+                id="blogs"
+                class="blogs-section"
+                aria-labelledby="blogs-title"
+            >
+                <div class="blogs-inner">
+                    <h2 id="blogs-title">Blogs</h2>
+                    <div class="editorial-feed">
+                        <div class="editorial-hero-rail" data-blogs-hero>
+                            <article
+                                class="editorial-hero-card editorial-card--placeholder"
+                                aria-hidden="true"
+                            ></article>
+                        </div>
+                        <div class="editorial-mini-grid" data-blogs-grid>
+                            <article
+                                class="editorial-mini-card editorial-card--placeholder"
+                                aria-hidden="true"
+                            ></article>
+                            <article
+                                class="editorial-mini-card editorial-card--placeholder"
+                                aria-hidden="true"
+                            ></article>
+                        </div>
+                    </div>
+                    <button
+                        class="editorial-load-more"
+                        type="button"
+                        data-blogs-load-more
+                    >
+                        <span class="editorial-load-more-label">Load more</span>
+                        <span
+                            class="editorial-load-more-icon"
+                            aria-hidden="true"
+                        >
+                            <svg viewBox="0 0 14 14" focusable="false">
+                                <path d="M4.25 2.5 8.75 7l-4.5 4.5" />
+                            </svg>
+                        </span>
+                    </button>
+                </div>
+            </section>
+
+            <section
+                id="current-focus"
+                class="focus-section"
+                aria-labelledby="focus-title"
+            >
+                <div class="focus-inner">
+                    <h2 id="focus-title">Current Focus</h2>
+                    <p class="focus-subtitle">
+                        Right now, I'm focusing on <a href="https://github.com/VedPanse/advent-of-code-2026" target="_blank" rel="noopener">Advent of Code 2026</a>, solving this year's puzzles in C++ after usually reaching for Kotlin. Beyond that, I'm enjoying my last year of college and making the most of it while it lasts.
+                    </p>
+                </div>
+            </section>
+
+        </main>
+        <script type="module" src="scripts/main.js?v=optimized-display-assets"></script>
+    </body>
 </html>

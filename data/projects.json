@@ -1,24 +1,6 @@
 {
   "projects": [
     {
-      "name": "BHive",
-      "accent": "#175bd7",
-      "description": "is a hardware-agnostic platform for programmable AI accelerators.",
-      "longTitle": "BHive: programmable AI accelerator runtimes.",
-      "details": "I’m building a hardware-agnostic platform for programmable AI accelerators. An early milestone was bringing up a bare-metal guest through TF-A, U-Boot, and the Bao hypervisor. I’m exploring how the same workload can run across different kinds of hardware, and what tradeoffs appear when moving it between devices.",
-      "url": "",
-      "stack": [
-        "TF-A",
-        "U-Boot",
-        "Bao"
-      ],
-      "focus": [
-        "AI accelerator runtimes",
-        "Hardware-agnostic execution",
-        "Bare-metal bring-up"
-      ]
-    },
-    {
       "name": "Huddle",
       "accent": "#ff7f6e",
       "description": "is a cross-platform collaborative whiteboard that connects nearby devices over Bluetooth, with no Wi-Fi or mobile data needed.",
@@ -40,17 +22,12 @@
     {
       "name": "Shardwise",
       "accent": "#ff375f",
-      "description": "is a fault-tolerant distributed execution engine in Rust with DAG-based scheduling, replicated metadata, leader election, and task recovery.",
-      "longTitle": "Shardwise: distributed execution under failure.",
-      "details": "I built a distributed execution engine in Rust around DAG-based task scheduling, replicated metadata, leader election, and recovery of interrupted work. The project explores the runtime decisions behind where and when work runs, and what needs to survive a node failure.",
+      "description": "is a Rust prototype for dependency-aware distributed AI and data-processing workflows, with durable recovery as its design goal.",
+      "longTitle": "ShardWise: building toward fault-tolerant execution of long-running task graphs on hardware you own.",
+      "details": "ShardWise currently accepts jobs through a Rust API, queues them in memory, and exposes status and health endpoints. Dependency scheduling is implemented and tested. Worker dispatch, consensus, and replicated storage are not yet integrated, so jobs remain queued and are lost on server restart. The planned architecture pairs Rust coordination with Python task execution and replicated metadata and artifacts for recovery.",
       "url": "https://github.com/VedPanse/shardwise",
       "stack": [
-        "Rust",
-        "Kafka",
-        "Redis",
-        "PostgreSQL",
-        "Docker",
-        "Kubernetes"
+        "Rust"
       ],
       "focus": [
         "Dependency-aware scheduling",
@@ -154,9 +131,9 @@
     {
       "name": "Strata",
       "accent": "#ff9f0a",
-      "description": "is a cross-platform agent runtime for email, calendar, reminders, and external services, with semantic tool selection and dependency-ordered workflows.",
-      "longTitle": "Strata: agentic workflows across personal services.",
-      "details": "Built a cross-platform agent runtime that reads and modifies email, calendar, reminders, and external services through tool-calling workflows. A semantic retrieval layer selects relevant services, and a workflow harness passes intermediate results between dependent actions. The runtime spans desktop, mobile, and web clients.",
+      "description": "is a cross-platform personal assistant that brings calendars, email, tasks, health data, and alerts into one AI-powered feed.",
+      "longTitle": "Strata: one personal dashboard across Google and Apple services, built with Kotlin Multiplatform.",
+      "details": "Strata brings calendars, email, tasks, health data, and important alerts into a unified daily briefing. It combines multi-account Google and Apple integrations with AI summaries, cross-device sync, and offline access across Android, iOS, and desktop. The project was built as a Kotlin Multiplatform Contest 2025 submission.",
       "url": "https://github.com/VedPanse/Strata",
       "stack": [
         "Kotlin",
