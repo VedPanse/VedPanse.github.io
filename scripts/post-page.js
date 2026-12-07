@@ -1,3 +1,4 @@
+import { initArticleGraphic } from "./article-graphics.js?v=e7ef46bfbd94";
 import { parseCommaValues, loadIndexedFiles, sortByDateDesc } from "./core/content-utils.js?v=repo-refactor";
 import { createElement } from "./core/dom-factory.js";
 import { applyLabelColor } from "./label-color.js";
@@ -259,6 +260,7 @@ export const initPostPage = async ({
   });
 
   renderContent(parseMarkdown(body));
+  initArticleGraphic(document.querySelector("[data-blog-content]"), slug);
   renderPostNavigation({
     items: summaries,
     activeSlug: slug,

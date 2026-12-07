@@ -1,6 +1,6 @@
 {
   "name": "Ved Panse",
-  "headline": "Demanding software.",
-  "headlineAccent": "Limited hardware.",
-  "about": "I grew up in Aurangabad, India, and now study Mathematics\u2013Computer Science and Data Science at UC San Diego, graduating in June 2027. I build systems that make demanding software run on limited hardware, from offline terrain rendering at Falcon Eye to on-device keyboard infrastructure at Apple. My current work explores AI accelerator runtimes with BHive, distributed execution with Shardwise, and agent monitoring at UC San Diego."
+  "headline": "Heavy software.",
+  "headlineAccent": "Limited compute.",
+  "about": "I study Mathematics–Computer Science and Data Science at the University of California and expect to graduate in June 2027. I’m building BHive and Shardwise. I previously interned on Apple’s Keyboard Infrastructure team and co-founded Falcon Eye."
 }

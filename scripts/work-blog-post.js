@@ -1,4 +1,4 @@
-import { initPostPage } from "./post-page.js?v=repo-refactor";
+import { initPostPage } from "./post-page.js?v=6300cad8904a";
 import "./footer.js";
 
 initPostPage({

@@ -1,21 +1,17 @@
 ---
 label: Life
-date: January 22, 2018
+date: December 6, 2026
 title: Hi, I'm Ved.
-excerpt: Some context before I start writing about broken systems and the things I’m trying to build.
+excerpt: My background, current projects, and interests outside work.
 ---
 # Hi, I'm Ved.
 
-![Notes from building systems that have to work in the real world](assets/banners/intro.png)
+I grew up in Aurangabad, India. I study Mathematics–Computer Science and Data Science at the University of California and expect to graduate in June 2027.
 
-Hi! I’m Ved — a math–computer science and data science student at UC San Diego who was born in the U.S. but mostly grew up in India. If that sounds like two very different operating systems, it kind of is.
+I’m building BHive, a runtime for programmable AI accelerators, and Shardwise, a distributed execution engine in Rust. I also work on agent monitoring with Prof. Babak Salimi.
 
-I picked up a cricket bat around the same time I figured out how walking worked. I’m still not sure which came first. A lot of my childhood was split between dusty cricket grounds, noisy family gatherings, and the slow realization that I really liked understanding how things worked — not just *that* they worked. At some point that curiosity shifted from “why does this ball swing?” to “why did this program just crash?”
+I interned on Apple’s Keyboard Infrastructure team from June to September 2026. I worked in Swift and Objective-C on an on-device context engine for Smart Autocomplete and Actions, and shipped keyboard bug fixes for iPhone and iPad.
 
-Now I spend most of my time somewhere between proofs, code, and systems that refuse to behave politely. I like building things that have constraints — memory ceilings, latency budgets, hardware quirks, users who click the wrong button. I’ve worked on aviation software, agent systems with memory, and tools that sit awkwardly between software and the physical world. If something works perfectly on a whiteboard but starts wobbling in production, that’s usually where I lean in.
+I also co-founded Falcon Eye and led systems engineering. I built the compression and tiling pipeline for a terrain dataset larger than 40 GB. The system rendered terrain offline at 30 FPS on an STM32H745I-DISCO board.
 
-Outside of that, I have a tendency to fall into rabbit holes. I’ve booted an IBM-7094 simulator just to run ELIZA. I’ve tried learning COBOL for no strategic reason. I’ve rewritten code that technically worked because it felt structurally dishonest. None of this is efficient. All of it makes sense in my head.
-
-This blog is where I write about building things, breaking them, and occasionally understanding them. It will probably oscillate between technical deep dives and whatever I’m currently overthinking.
-
-This bio will almost certainly be rewritten at some point when I reread it and decide I sounded either too serious or not serious enough. That’s fine.
+Outside work, I play cricket and solve competitive programming problems. I’ve spent a weekend running ELIZA on an IBM 7094 simulator and tried learning COBOL for no practical reason.

@@ -16,7 +16,8 @@
     "visual": {
       "label": "Apple",
       "meta": "Systems for AI / Keyboard Infrastructure"
-    }
+    },
+    "ctaText": "Read about Apple"
   },
   {
     "tabLabel": "Falcon Eye",
@@ -33,7 +34,7 @@
       }
     ],
     "workPostSlug": "falcon-eye-synthetic-vision",
-    "ctaText": "See how Falcon Eye turned simulation-grade rendering into certifiable flight software",
+    "ctaText": "Read about Falcon Eye",
     "visual": {
       "label": "Falcon Eye",
       "meta": "Synthetic Vision / Avionics Systems"
@@ -54,7 +55,7 @@
       }
     ],
     "workPostSlug": "spuddie-memory-architecture",
-    "ctaText": "Explore the memory architecture behind persistent AI companions",
+    "ctaText": "Read about Spuddie",
     "visual": {
       "label": "Spuddie",
       "meta": "Agent Memory Systems"
@@ -75,7 +76,7 @@
       }
     ],
     "workPostSlug": "findability-ml-reliability",
-    "ctaText": "See how production ML pipelines were stabilized under noisy data conditions",
+    "ctaText": "Read about Findability Sciences",
     "visual": {
       "label": "Findability",
       "meta": "Enterprise Machine Learning"
@@ -96,7 +97,7 @@
       }
     ],
     "workPostSlug": "venture-shares-realtime-dashboards",
-    "ctaText": "Read how production-grade financial dashboards were architected and shipped",
+    "ctaText": "Read about Venture Shares",
     "visual": {
       "label": "Venture Shares",
       "meta": "Financial Systems Engineering"

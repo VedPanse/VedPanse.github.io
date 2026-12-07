@@ -21,7 +21,7 @@
     {
       "name": "Huddle",
       "accent": "#ff7f6e",
-      "description": "is a cross-platform collaborative whiteboard that connects nearby devices over Bluetooth, with no Wi-Fi or mobile data needed.",
+      "description": "shares a whiteboard across nearby devices over Bluetooth, without Wi-Fi or mobile data.",
       "longTitle": "Huddle: one shared canvas for nearby collaboration, powered entirely by Bluetooth.",
       "details": "Huddle brings drawing, notes, photos, file sharing, and games to a shared canvas across Android, iOS, and desktop. Built with Kotlin Multiplatform and Compose Multiplatform, it uses Bluetooth for discovery, invitations, and live collaboration without a cloud service. Shared canvas rules coordinate edits and per-person undo, while local storage preserves private drafts and shared archives.",
       "url": "https://github.com/VedPanse/Huddle",
@@ -40,17 +40,12 @@
     {
       "name": "Shardwise",
       "accent": "#ff375f",
-      "description": "is a fault-tolerant distributed execution engine in Rust with DAG-based scheduling, replicated metadata, leader election, and task recovery.",
+      "description": "is a Rust prototype for dependency-aware task execution; distributed dispatch and durable recovery are in development.",
       "longTitle": "Shardwise: distributed execution under failure.",
-      "details": "I built a distributed execution engine in Rust around DAG-based task scheduling, replicated metadata, leader election, and recovery of interrupted work. The project explores the runtime decisions behind where and when work runs, and what needs to survive a node failure.",
+      "details": "Graph validation and dependency scheduling are implemented and tested. The current Rust API accepts jobs in memory and serves status and health endpoints. Worker execution, replicated metadata, and durable task recovery are the next integration stages.",
       "url": "https://github.com/VedPanse/shardwise",
       "stack": [
-        "Rust",
-        "Kafka",
-        "Redis",
-        "PostgreSQL",
-        "Docker",
-        "Kubernetes"
+        "Rust"
       ],
       "focus": [
         "Dependency-aware scheduling",
@@ -83,7 +78,7 @@
     {
       "name": "Friday",
       "accent": "#bf5af2",
-      "description": "is a local-first macOS AI assistant with a native SwiftUI interface, personal context, and screen-aware answers.",
+      "description": "brings local memory, Calendar and Mail context, and screen-aware prompts into a native macOS assistant.",
       "longTitle": "Friday: a native macOS assistant for personal context, local memory, and deciding what to focus on next.",
       "details": "Friday combines resizable SwiftUI islands with a Home focus dashboard, local Calendar and Mail context, persistent preferences, and an explicit screen-aware prompt interface. It supports OpenAI-backed responses when configured and an Apple Foundation Models fallback when available. Widgets and local notifications surface suggested next steps; Friday currently recommends actions rather than autonomously changing calendars, tasks, or email.",
       "url": "https://github.com/VedPanse/Friday",
@@ -99,7 +94,7 @@
     {
       "name": "Ion",
       "accent": "#0a84ff",
-      "description": "is a real-time hardware blueprinting system that infers connectivity graphs and renders live 3D wiring models.",
+      "description": "builds connection graphs from detected hardware and turns them into live 3D wiring blueprints.",
       "longTitle": "Ion: inference-driven hardware graph construction and real-time 3D visualization under correctness constraints.",
       "details": "Ion detects microcontrollers and peripherals, constructs structured connection graphs, and renders live 3D wiring blueprints as hardware is assembled. It enforces safety constraints and generates starter firmware based on inferred topology. The system reframes hardware assembly as a graph inference and validation problem, bridging physical systems with machine reasoning and IDE-grade feedback loops.",
       "url": "https://youtu.be/sX_8WW7cI7I",
@@ -120,7 +115,7 @@
     {
       "name": "JavelinLang",
       "accent": "#bf5af2",
-      "description": "is a declarative GUI programming language that compiles Python-based UI definitions into native applications using LLVM.",
+      "description": "compiles a Python-based language for declarative interfaces into native applications using LLVM.",
       "longTitle": "JavelinLang: a declarative Python DSL for building native GUIs, compiled via LLVM for performance and control.",
       "details": "JavelinLang is a declarative GUI language that enables developers to define user interfaces using a Python-based DSL, which is then compiled into native applications through LLVM. Inspired by frameworks like SwiftUI and React, it replaces imperative UI logic with composable, state-driven constructs while retaining the performance benefits of compiled systems. The architecture separates high-level UI intent from low-level rendering, allowing the language to generate efficient native code while preserving developer ergonomics. JavelinLang explores how modern declarative UI paradigms can be combined with compiler-driven execution for predictable performance, portability, and control.",
       "url": "",
@@ -138,7 +133,7 @@
     {
       "name": "Rocket Avionics",
       "accent": "#0a84ff",
-      "description": "is a flight software system for real-time telemetry, control, and data acquisition developed for the Rocket Propulsion Laboratory.",
+      "description": "handles real-time telemetry, sensor integration, and onboard data processing in C++.",
       "longTitle": "Rocket Avionics: a real-time C++ flight software system for telemetry, control, and onboard data processing in high-performance rocket systems.",
       "details": "Rocket Avionics is a C++-based flight software system developed for the Rocket Propulsion Laboratory, designed to operate under strict real-time and reliability constraints. It handles telemetry acquisition, sensor integration, and onboard data processing while maintaining deterministic execution during flight. The system emphasizes robustness, low-latency communication, and fault-tolerant design, ensuring reliable operation in high-performance aerospace environments. By treating avionics as a tightly coupled hardware–software system, the project focuses on correctness, efficiency, and safety-critical execution.",
       "url": "",
@@ -154,7 +149,7 @@
     {
       "name": "Strata",
       "accent": "#ff9f0a",
-      "description": "is a cross-platform agent runtime for email, calendar, reminders, and external services, with semantic tool selection and dependency-ordered workflows.",
+      "description": "connects email, calendars, reminders, and other services through a cross-platform agent runtime.",
       "longTitle": "Strata: agentic workflows across personal services.",
       "details": "Built a cross-platform agent runtime that reads and modifies email, calendar, reminders, and external services through tool-calling workflows. A semantic retrieval layer selects relevant services, and a workflow harness passes intermediate results between dependent actions. The runtime spans desktop, mobile, and web clients.",
       "url": "https://github.com/VedPanse/Strata",
@@ -173,7 +168,7 @@
     {
       "name": "Veditor",
       "accent": "#bf5af2",
-      "description": "is the fastest code editor I have built: a keyboard-first terminal IDE with an embedded editor, shell, AI workflow pane, rendered previews, and live project awareness.",
+      "description": "puts an editor, shell, project tree, previews, and an AI workflow pane into one Rust terminal application.",
       "longTitle": "Veditor: a brutally fast terminal-native code editor with embedded shell, AI execution, README rendering, theming, and project-aware workflows.",
       "details": "Veditor is a terminal-native code editor designed for speed, directness, and systems-level control. It combines an embedded Neovim editor, an integrated shell, a project tree, Codex-driven editing, image, PDF, notebook, and README previews, markdown-aware chat rendering, persistent session restore, accent and neon mood theming, and live project updates when files change. The goal is not to imitate a browser IDE, but to make code navigation, execution, editing, and AI-assisted iteration feel immediate inside a single low-latency interface.",
       "url": "https://github.com/VedPanse/veditor",
@@ -189,7 +184,7 @@
     {
       "name": "Smart Wild",
       "accent": "#5e5ce6",
-      "description": "is a real-time wildlife and roadside hazard detection platform that combines live computer vision and deterrent systems to improve public safety.",
+      "description": "detects wildlife and roadside hazards from camera streams, logs incidents, and sends live alerts.",
       "longTitle": "SmartWild: real-time wildlife and roadside hazard monitoring with live ML inference, incident orchestration, and safety dashboards.",
       "details": "SmartWild is a distributed wildlife and roadside safety platform built around live camera streams, cloud-hosted ML inference, event orchestration, and geospatial incident intelligence. Raspberry Pi edge cameras continuously stream video for real-time detection of animals and roadway hazards. When an incident is detected, the orchestration layer logs it into PostgreSQL, broadcasts alerts to connected Flutter and web clients through WebSockets, and can trigger deterrent systems like speakers and LED signals on edge devices. Historical incident data is visualized through an interactive authority dashboard that supports hotspot analysis, risk-zone overlays, accident correlation, sanctuary proximity analysis, and temporal filtering. The system is designed as a modular event-driven platform that separates video inference from incident coordination, allowing it to scale from wildlife detection into broader public safety and smart infrastructure applications.",
       "url": "https://github.com/VedPanse/smart-wild",
@@ -216,7 +211,7 @@
     {
       "name": "Arc",
       "accent": "#ff375f",
-      "description": "is an AI-native task understanding and orchestration layer that converts natural language into structured, executable plans.",
+      "description": "turns natural-language requests into task graphs with dependencies and time constraints.",
       "longTitle": "Arc: translating human intent into structured task graphs for intelligent execution.",
       "details": "Arc interprets user prompts and transforms them into structured task representations that can be rendered, scheduled, and executed across interfaces. It separates conversational reasoning from task planning, using classification pipelines to determine intent and generate optimized task graphs. Designed for real-world productivity, Arc supports flexible time constraints, partial ordering, and adaptive rescheduling, enabling users to fluidly manage complex daily workflows through natural language.",
       "url": "",
@@ -237,7 +232,7 @@
     {
       "name": "Tool Registry",
       "accent": "#ff9f0a",
-      "description": "is a structured capability index that enables agents to discover, reason about, and reliably invoke external tools.",
+      "description": "describes tools with input/output schemas so agents can find and invoke relevant capabilities.",
       "longTitle": "Tool Registry: a semantic index of executable capabilities for efficient agent tool use.",
       "details": "Tool Registry is a centralized system for describing and retrieving executable tools through structured, machine-readable schemas. Each tool is defined with intent, input/output contracts, constraints, and minimal examples, enabling agents to efficiently select and invoke the right capability without excessive reasoning overhead. By separating capability discovery from generation, Tool Registry reduces LLM noise, improves reliability, and enables scalable tool ecosystems where APIs, services, and device functions can be dynamically integrated and orchestrated.",
       "url": "",
@@ -257,7 +252,7 @@
     {
       "name": "Pulse",
       "accent": "#32ade6",
-      "description": "is an offline mobile app that analyzes nearby radio-signal patterns to infer probable device presence in low-visibility environments.",
+      "description": "looks for probable nearby device presence from radio-signal patterns over time, without identifying people.",
       "longTitle": "Pulse: privacy-preserving nearby presence detection for responders and civilians, built with Kotlin Multiplatform.",
       "details": "Pulse explores how short-range radio signals can help infer probable nearby device presence when visibility and connectivity are limited. It evaluates signal persistence, stability, clustering, and motion over time rather than relying on a single ping. Built for Android and iOS with Kotlin Multiplatform, the app is designed to operate offline without identifying individuals.",
       "url": "https://github.com/VedPanse/Pulse",
@@ -276,7 +271,7 @@
     {
       "name": "Balance",
       "accent": "#ffb020",
-      "description": "is a financial optimization engine that computes optimal payment strategies across credit cards to maximize rewards and minimize cost.",
+      "description": "compares credit-card reward rules and costs to choose a payment strategy.",
       "longTitle": "Balance: a cross-platform optimization engine for credit card rewards, cost minimization, and intelligent payment routing.",
       "details": "Balance models personal finance as an optimization problem, selecting the best combination of payment instruments to maximize rewards while respecting constraints such as credit limits, fees, and user preferences. It integrates rule-based reward structures with dynamic evaluation of transactions to compute optimal payment strategies in real time. Built with Kotlin Multiplatform, the system runs seamlessly across mobile platforms while maintaining a shared core logic layer. The project explores how financial decision-making can be formalized, optimized, and automated through structured computation.",
       "url": "https://github.com/VedPanse/balance",
@@ -295,7 +290,7 @@
     {
       "name": "OrbitFM",
       "accent": "#5e5ce6",
-      "description": "is a desktop app for real-time ISS tracking, pass prediction, and audio recording, with future SDR reception in mind.",
+      "description": "tracks the ISS, predicts passes, and records audio. Direct SDR reception is a planned integration.",
       "longTitle": "OrbitFM: local ISS tracking and pass prediction with a modular audio-recording pipeline.",
       "details": "OrbitFM computes ISS position from TLE data using SGP4 propagation, predicts overhead passes, and schedules notifications around pass windows. Its audio pipeline supports manual recording with a five-second pre-roll buffer. The current version uses tone, file, or microphone sources; direct SDR radio reception is a planned integration. Cached orbital data supports offline tracking.",
       "url": "https://github.com/VedPanse/orbitfm",
@@ -315,7 +310,7 @@
     {
       "name": "Sentinel",
       "accent": "#ff453a",
-      "description": "is an intelligent task observer that monitors web content and automatically completes tasks using semantic similarity matching.",
+      "description": "checks web content against a query using semantic similarity, with a Java scheduler and Python inference.",
       "longTitle": "Sentinel: an AI-powered web monitoring system that detects meaningful content changes and triggers task completion via semantic matching.",
       "details": "Sentinel is a cross-language system that continuously monitors web pages and detects meaningful content changes using semantic similarity rather than keyword matching. A Java-based scheduler manages task execution and persistence, while a Python service leverages Sentence Transformers to evaluate query–content alignment. Tasks are automatically marked complete when relevant information appears, even under varied phrasing. The system emphasizes robustness, extensibility, and clean separation between orchestration and inference, enabling reliable monitoring workflows and future integrations such as APIs, webhooks, or real-time dashboards.",
       "url": "https://github.com/VedPanse/sentinel",

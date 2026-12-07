@@ -1,0 +1,938 @@
+{
+  "name": "Ved Panse",
+  "description": "Ved Panse builds embedded software, distributed systems, and AI accelerator runtimes. Projects, engineering experience, research, and writing.",
+  "intro": "I build embedded software, distributed systems, and runtimes for AI accelerators.",
+  "education": "Mathematics–Computer Science and Data Science at the University of California. Graduating June 2027.",
+  "resume": "https://docs.google.com/document/d/1ZDx0G4urf-0tMZrS09Mm1j1v2rxYkVUnz44sVbKMg_E/edit?tab=t.0",
+  "email": "vedpanse@gmail.com",
+  "projects": [
+    {
+      "slug": "bhive",
+      "name": "BHive",
+      "category": "AI accelerator runtimes",
+      "period": "In progress",
+      "scene": "hardware",
+      "heading": "Runtime for programmable AI accelerators.",
+      "summary": "I’m building a hardware-agnostic runtime for programmable AI accelerators.",
+      "paragraphs": [
+        "I’m building a runtime to run the same workload on different hardware and compare the tradeoffs.",
+        "I brought up a bare-metal guest through TF-A, U-Boot, and the Bao hypervisor."
+      ],
+      "chapters": [
+        {
+          "title": "Why this runtime",
+          "text": [
+            "Running a workload on a different accelerator changes more than the instruction set. Device capabilities, available memory, execution interfaces, and transfer costs affect how the workload must be represented and scheduled. Those differences can spread through application code and make comparisons between devices difficult.",
+            "BHive is my attempt to separate workload intent from device-specific execution. The goal is to keep the workload description stable while making the placement and data-movement decisions explicit. This is particularly useful when a workload fits one device’s memory budget but needs a different execution strategy on another."
+          ],
+          "visual": 0
+        },
+        {
+          "title": "The abstraction boundary",
+          "text": [
+            "I’m exploring which information belongs in the common runtime and which must remain in a device backend. A common interface needs enough information to describe a workload’s requirements and a device’s capabilities without assuming that every accelerator behaves the same way.",
+            "Portability also needs an account of cost. Moving work to another processor can add data transfers, synchronization, and memory pressure. I want the runtime to expose those tradeoffs rather than treat a successful launch as sufficient evidence of a good placement decision."
+          ],
+          "visual": 0
+        },
+        {
+          "title": "Bringing up the execution environment",
+          "text": [
+            "The first milestone was bringing up a bare-metal guest through Trusted Firmware-A, U-Boot, and the Bao hypervisor. This establishes the low-level execution environment on which the runtime work can proceed.",
+            "This part of the project concerns the transition from boot firmware to a running guest: arranging the boot chain and getting execution into the intended environment. It is an infrastructure milestone; it does not yet demonstrate workload portability across accelerators."
+          ],
+          "boot": true,
+          "visual": 1
+        },
+        {
+          "title": "Current scope",
+          "text": [
+            "The completed milestone is the guest bring-up. Hardware-agnostic workload execution, capability descriptions, and placement policies remain the focus of ongoing development.",
+            "The next question is how to represent device capabilities and workload requirements precisely enough to make an execution decision. The evaluation will need to distinguish compute time from transfer and synchronization costs, and report the memory required by each configuration. I have not established cross-device performance results yet."
+          ],
+          "visual": 2
+        }
+      ],
+      "stack": [
+        "TF-A",
+        "U-Boot",
+        "Bao"
+      ],
+      "story": [
+        {
+          "title": "The device changes the execution problem.",
+          "text": "Two devices can support the same broad class of computation while offering different memory capacities, execution interfaces, and transfer costs. A portable workload description needs to express what the computation requires while leaving device-specific launch and memory management to a backend.",
+          "caption": "One workload must be matched to the capabilities of each device."
+        },
+        {
+          "title": "Start with a running guest.",
+          "text": "I brought up a bare-metal guest through Trusted Firmware-A, U-Boot, and the Bao hypervisor. This establishes an execution environment for the runtime work. It is the completed infrastructure milestone; mapping a common workload onto multiple accelerators remains in development.",
+          "caption": "Completed: TF-A → U-Boot → Bao → bare-metal guest."
+        },
+        {
+          "title": "Account for the cost of moving work.",
+          "text": "The next design question is what the runtime must know before choosing a device. Compute time alone is insufficient: input transfers, synchronization, and the working set can change the best placement. I’m exploring how capability descriptions and execution costs should enter that decision.",
+          "caption": "Research direction: compare execution, memory, and transfer costs across devices."
+        }
+      ],
+      "visuals": [
+        {
+          "title": "A workload meets different hardware",
+          "scene": "hardware",
+          "explanation": "The runtime must match a workload’s requirements to a device’s capabilities. The common runtime is in development.",
+          "facts": [
+            [
+              "Input",
+              "Workload requirements"
+            ],
+            [
+              "Decision",
+              "Device capability + memory"
+            ],
+            [
+              "Output",
+              "Device-specific execution"
+            ]
+          ]
+        },
+        {
+          "title": "From firmware to a running guest",
+          "scene": "boot",
+          "explanation": "Completed milestone: a bare-metal guest boots through TF-A, U-Boot, and Bao.",
+          "facts": [
+            [
+              "TF-A + U-Boot",
+              "Firmware and boot chain"
+            ],
+            [
+              "Bao",
+              "Hypervisor"
+            ],
+            [
+              "Result",
+              "Bare-metal guest running"
+            ]
+          ]
+        },
+        {
+          "title": "Placement includes data movement",
+          "scene": "hardware",
+          "explanation": "Future placement decisions must account for transfers and synchronization as well as execution time.",
+          "facts": [
+            [
+              "Compute",
+              "Time spent executing"
+            ],
+            [
+              "Memory",
+              "Working-set requirements"
+            ],
+            [
+              "Transfers",
+              "Cost of moving the workload"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "shardwise",
+      "name": "Shardwise",
+      "category": "Distributed execution",
+      "period": "2026 — ongoing",
+      "scene": "distributed",
+      "stack": [
+        "Rust"
+      ],
+      "heading": "Dependency scheduling for distributed workloads.",
+      "summary": "A Rust prototype for dependency-aware execution, with graph validation and scheduling implemented. Distributed dispatch and durable recovery are in development.",
+      "paragraphs": [
+        "I’m building a Rust execution framework for long-running task graphs. Graph validation and dependency scheduling are implemented; the current API accepts jobs and serves their status.",
+        "The next stage is worker execution and durable coordination, so an interrupted workflow can recover without being resubmitted."
+      ],
+      "url": "https://github.com/VedPanse/shardwise",
+      "chapters": [
+        {
+          "title": "Why preserve workflow state?",
+          "text": [
+            "A long-running workflow can contain many intermediate results that are expensive to reproduce. Restarting from the original submission after a coordinator failure wastes completed work; retrying a task without tracking its attempts can also create ambiguous or duplicate results.",
+            "Shardwise explores how to preserve enough execution state to resume a dependency graph after failure. The intended workloads include partitioned data transformations, batch inference, and model evaluation on hardware the user owns. The project is a prototype, and durable recovery is still a design target."
+          ],
+          "visual": 0
+        },
+        {
+          "title": "Task graphs and dependency readiness",
+          "text": [
+            "A job defines tasks and their dependencies as a directed acyclic graph. The application supplies the partitions and functions; the runtime does not automatically parallelize arbitrary code. Graph validation establishes whether the submitted dependency structure can be scheduled.",
+            "The scheduler maintains an execution record and a remaining-dependency count for each task. Tasks with no outstanding dependencies enter a ready queue. When a running task succeeds, the scheduler decrements its dependents’ counts and releases those whose count reaches zero. Repeated success notifications do not decrement the counts again.",
+            "The current scheduler also tracks pending, ready, running, succeeded, and failed states. A task failure stops further dispatch for that job. That behavior gives the execution model an explicit failure boundary before distributed retries are introduced."
+          ],
+          "visual": 0
+        },
+        {
+          "title": "Separating coordination from artifacts",
+          "text": [
+            "The target architecture separates authoritative workflow metadata from task inputs and outputs. A replicated metadata log would record accepted jobs, assignments, and result commits; worker storage would hold the artifacts referenced by those records.",
+            "The design calls for a three-node metadata group that needs a two-node majority to commit state. Artifact replication is a separate requirement: recovering the task graph alone is insufficient if the data it references has been lost. Kafka dispatch, Redis caching, and PostgreSQL history are planned supporting components, not the current execution path."
+          ],
+          "visual": 1
+        },
+        {
+          "title": "Recovery semantics",
+          "text": [
+            "A worker can fail after performing work but before reporting completion. A replacement may therefore execute the task again. The recovery design needs task-attempt tracking and a way to reject stale result commits; tasks that affect external systems also need idempotent side effects.",
+            "The intended acceptance test is concrete: submit a branching workload, lose a metadata leader and a worker, and retrieve the correct final result without resubmitting the job. Recovery time, repeated computation, and replication overhead will matter alongside throughput."
+          ],
+          "visual": 2
+        },
+        {
+          "title": "What runs today",
+          "text": [
+            "The Rust API accepts job submissions, queues them in memory, and exposes status and health endpoints. Graph validation and dependency scheduling are implemented and tested, but worker dispatch, consensus, and replicated storage are not yet integrated. Submitted jobs remain queued, and a server restart loses them.",
+            "The current demonstration establishes submission and lookup. It does not establish distributed execution, fault tolerance, or a performance advantage over existing frameworks. The next integration milestone is a branching workload executed by two workers."
+          ],
+          "visual": 2
+        }
+      ],
+      "story": [
+        {
+          "title": "A task starts when its inputs are ready.",
+          "text": "Each job declares a directed acyclic graph. The scheduler counts each task’s outstanding dependencies and places tasks with no outstanding dependencies in a ready queue. Completion releases downstream work; a repeated success notification must not release a dependent twice.",
+          "caption": "Implemented: dependency counts determine which tasks are ready."
+        },
+        {
+          "title": "Recovery needs both state and data.",
+          "text": "The target architecture separates workflow metadata from task artifacts. A replicated metadata log would record assignments and commits, while worker replicas would preserve inputs and outputs. Keeping only the graph is insufficient if a failure also removes the data required to continue.",
+          "caption": "Planned: preserve coordination metadata and task artifacts separately."
+        },
+        {
+          "title": "Make the failure case explicit.",
+          "text": "The current API accepts jobs in memory and serves status and health endpoints. Worker execution and durable recovery are not integrated yet. The intended acceptance test is to lose a metadata leader and a worker, then retrieve the correct result without resubmitting the workflow.",
+          "caption": "Target demonstration: recover an interrupted workload without resubmission."
+        }
+      ],
+      "visuals": [
+        {
+          "title": "Dependencies determine readiness",
+          "scene": "taskgraph",
+          "explanation": "A task enters the ready queue only when every prerequisite has completed. This scheduling model is implemented.",
+          "facts": [
+            [
+              "Input",
+              "Task dependency graph"
+            ],
+            [
+              "Rule",
+              "Outstanding dependencies = 0"
+            ],
+            [
+              "Output",
+              "Ready tasks"
+            ]
+          ]
+        },
+        {
+          "title": "State and artifacts have different jobs",
+          "scene": "quorum",
+          "explanation": "Target architecture: metadata records which work is committed; worker storage preserves the referenced data.",
+          "facts": [
+            [
+              "Metadata",
+              "Jobs, assignments, commits"
+            ],
+            [
+              "Artifacts",
+              "Task inputs and outputs"
+            ],
+            [
+              "Status",
+              "Distributed storage planned"
+            ]
+          ]
+        },
+        {
+          "title": "Recover work after a worker fails",
+          "scene": "distributed",
+          "explanation": "Target behavior: retry interrupted work using surviving state and artifacts. Distributed recovery is not integrated yet.",
+          "facts": [
+            [
+              "Failure",
+              "Worker disappears"
+            ],
+            [
+              "Recovery",
+              "Reassign interrupted tasks"
+            ],
+            [
+              "Commit",
+              "Reject stale task attempts"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "daemon",
+      "name": "Daemon",
+      "category": "Robotics · TreeHacks 2026",
+      "period": "February 2026",
+      "scene": "robotics",
+      "heading": "Robotics runtime built at TreeHacks.",
+      "summary": "A Rust/Python runtime that discovers device capabilities from firmware manifests and executes robot commands.",
+      "paragraphs": [
+        "At TreeHacks, we built a Rust/Python robotics runtime. Components described their capabilities through firmware manifests. A Raspberry Pi 4B checked and routed commands over TCP and serial.",
+        "The demo robot picked up a red cube and drove in a circle on command."
+      ],
+      "url": "https://github.com/Sachin-dot-py/Daemon",
+      "chapters": [
+        {
+          "title": "Why hardware needs a capability interface",
+          "text": [
+            "Adding an arm to a mobile robot introduces another firmware interface, command vocabulary, and set of operating limits. A planner can understand a goal such as picking up an object without knowing which connected device can perform each action.",
+            "At TreeHacks, we built Daemon to make those capabilities discoverable. Each component exposes a manifest, and an orchestrator combines the available commands into an interface for planning across devices. This lets the execution layer change as hardware is attached without requiring the planner to contain a separate integration for every component."
+          ],
+          "visual": 0
+        },
+        {
+          "title": "My contribution",
+          "text": [
+            "I worked on daemon-cli and the orchestrator. The build tool turns annotated firmware APIs into a DAEMON.yml manifest, a C command dispatcher, and runtime support. The manifest describes command tokens, typed arguments, accepted ranges, telemetry, and execution constraints.",
+            "The orchestrator discovers connected nodes, reads their manifests, and routes structured commands over TCP or serial. In the prototype, a Raspberry Pi 4B ran the execution engine. The system composes device interfaces; it does not merge the devices’ firmware."
+          ],
+          "visual": 0
+        },
+        {
+          "title": "From instruction to execution",
+          "text": [
+            "A planner translates a user instruction into an ordered set of actions identifying a target node, command token, and arguments. The orchestrator checks those actions against the exposed capabilities before sending them to a device.",
+            "The protocol includes manifest discovery, command execution, telemetry subscription, and STOP. Validation and execution remain separate from planning, so a generated instruction is checked before it becomes a hardware command. Timeouts and a global stop path provide bounded ways to terminate an attempted sequence."
+          ],
+          "visual": 1
+        },
+        {
+          "title": "Feedback and demonstrated behavior",
+          "text": [
+            "The broader prototype uses camera observations to evaluate attempted actions and adjust subsequent attempts. This adds a feedback path around planning and execution, rather than assuming that issuing a command proves that the intended physical action occurred.",
+            "Our TreeHacks demo picked up a red cube and drove in a circle on command. This demonstrates the prototype’s control path; it does not establish general adaptation to arbitrary new hardware. Repeatable control and evaluation across different devices remain further work."
+          ],
+          "visual": 2
+        }
+      ],
+      "stack": [
+        "Rust",
+        "Python",
+        "Raspberry Pi 4B",
+        "TCP / Serial"
+      ],
+      "story": [
+        {
+          "title": "Describe what the hardware can do.",
+          "text": "Adding a robotic arm introduces a different command vocabulary, argument ranges, and operating limits. The build tool generates a capability manifest and a C dispatcher from annotated firmware APIs, so the rest of the system can discover supported actions through a common interface.",
+          "caption": "Firmware APIs become a manifest of commands, arguments, and constraints."
+        },
+        {
+          "title": "Check a plan before actuating.",
+          "text": "A planner produces structured steps identifying a device, command, and arguments. The orchestrator checks those steps against the connected manifests, routes accepted commands over TCP or serial, and provides timeouts and a STOP path. Planning remains separate from the code that controls hardware.",
+          "caption": "The Raspberry Pi validates and routes commands to the appropriate device."
+        },
+        {
+          "title": "Observe the physical result.",
+          "text": "Camera feedback lets the prototype evaluate an attempted action and adjust subsequent attempts. Our demo picked up a red cube and drove in a circle on command. That is a concrete demonstration of the control path, while adaptation across arbitrary new hardware remains further work.",
+          "caption": "A physical action supplies feedback for the next attempt."
+        }
+      ],
+      "visuals": [
+        {
+          "title": "Firmware describes its capabilities",
+          "scene": "manifest",
+          "explanation": "The build tool exposes commands, typed arguments, limits, and telemetry through a machine-readable manifest.",
+          "facts": [
+            [
+              "Build tool",
+              "daemon-cli"
+            ],
+            [
+              "Generated files",
+              "Manifest + C dispatcher"
+            ],
+            [
+              "Discovery",
+              "READ_MANIFEST"
+            ]
+          ]
+        },
+        {
+          "title": "A plan is checked before execution",
+          "scene": "robotics",
+          "explanation": "The orchestrator reads manifests, validates each planned action, and routes it to the correct node.",
+          "facts": [
+            [
+              "Plan",
+              "Target · token · arguments"
+            ],
+            [
+              "Transport",
+              "TCP / Serial"
+            ],
+            [
+              "Execution",
+              "Timeouts + STOP path"
+            ]
+          ]
+        },
+        {
+          "title": "A command becomes a physical action",
+          "scene": "robotics",
+          "explanation": "The Pi routes commands to the device; camera observations provide feedback for another attempt.",
+          "facts": [
+            [
+              "Host",
+              "Raspberry Pi 4B"
+            ],
+            [
+              "Demo",
+              "Pick up cube · drive circle"
+            ],
+            [
+              "Feedback",
+              "Observe → evaluate → adjust"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "research": [
+    {
+      "slug": "deeptrace",
+      "name": "DeepTrace",
+      "category": "Agent monitoring",
+      "period": "Sep 2026 — ongoing",
+      "advisor": "With Prof. Babak Salimi",
+      "heading": "History selection for agent monitors.",
+      "summary": "I implemented a history selector and ran controlled ablations to test whether past actions helped a monitor identify unsafe behavior.",
+      "finding": "In our controlled evaluation, the selector showed no advantage over the baseline.",
+      "paragraphs": [
+        "I implemented a history selector and ran controlled ablations to test whether an agent’s past actions helped a monitor identify unsafe behavior."
+      ],
+      "chapters": [
+        {
+          "title": "Research question and contribution",
+          "text": [
+            "Agent monitoring asks whether an agent’s behavior is acceptable in the context of its task. A current action is one observation; a history of past actions supplies a different view of the behavior that led to it.",
+            "Working with Prof. Babak Salimi, I implemented a history selector and ran controlled ablations. The question was whether this additional, selected context helped the monitor identify unsafe behavior compared with the evaluation baseline."
+          ],
+          "visual": 0
+        },
+        {
+          "title": "An action may need context.",
+          "text": [
+            "A monitor observes an agent’s behavior and assesses whether it is unsafe. Looking only at a current action can leave out how the agent reached that point. The research question was whether supplying relevant past actions would improve that assessment in a controlled evaluation."
+          ],
+          "visual": 0
+        },
+        {
+          "title": "Select history, then evaluate its contribution.",
+          "text": [
+            "I implemented a selector that chooses context from the agent’s past actions. I ran controlled ablations to test the contribution of that history. The experiment needed to distinguish the value of the selected context from simply changing the information available to the monitor."
+          ],
+          "visual": 1
+        },
+        {
+          "title": "Report the negative result precisely.",
+          "text": [
+            "In our controlled evaluation, the selector showed no advantage over the baseline. The result is specific to the selector and evaluation we tested. It gives us a concrete limit on this approach rather than evidence that adding more history necessarily improves monitoring."
+          ],
+          "visual": 2
+        },
+        {
+          "title": "Interpretation and scope",
+          "text": [
+            "A negative result is useful when the experimental question is specific. Our evaluation did not establish an advantage for the tested selector. It does not imply that every possible history representation or selection policy would behave identically.",
+            "The contribution was the implemented selection mechanism and the controlled comparison of its effect. A broader claim about monitoring quality would require evidence across additional selectors, tasks, and evaluation conditions."
+          ],
+          "visual": 2
+        }
+      ],
+      "stack": [],
+      "scene": "evidence",
+      "story": [
+        {
+          "title": "An action may need context.",
+          "text": "A monitor observes an agent’s behavior and assesses whether it is unsafe. Looking only at a current action can leave out how the agent reached that point. The research question was whether supplying relevant past actions would improve that assessment in a controlled evaluation.",
+          "caption": "The current action is the behavior being assessed."
+        },
+        {
+          "title": "Select history, then evaluate its contribution.",
+          "text": "I implemented a selector that chooses context from the agent’s past actions. I ran controlled ablations to test the contribution of that history. The experiment needed to distinguish the value of the selected context from simply changing the information available to the monitor.",
+          "caption": "A history selector supplies additional context to the same monitoring task."
+        },
+        {
+          "title": "Report the negative result precisely.",
+          "text": "In our controlled evaluation, the selector showed no advantage over the baseline. The result is specific to the selector and evaluation we tested. It gives us a concrete limit on this approach rather than evidence that adding more history necessarily improves monitoring.",
+          "caption": "Observed result: the tested selector did not outperform the baseline."
+        }
+      ],
+      "visuals": [
+        {
+          "title": "Assess an action in context",
+          "scene": "evidence",
+          "explanation": "The monitor evaluates the current action. Selected past actions supply additional context for that assessment.",
+          "facts": [
+            [
+              "Behavior",
+              "Current agent action"
+            ],
+            [
+              "Additional evidence",
+              "Selected action history"
+            ],
+            [
+              "Task",
+              "Identify unsafe behavior"
+            ]
+          ]
+        },
+        {
+          "title": "Test the history selector",
+          "scene": "evidence",
+          "explanation": "Controlled ablations test whether the selected history improves the monitor’s assessment relative to the baseline.",
+          "facts": [
+            [
+              "Intervention",
+              "History selection"
+            ],
+            [
+              "Method",
+              "Controlled ablations"
+            ],
+            [
+              "Comparison",
+              "Selector vs baseline"
+            ]
+          ]
+        },
+        {
+          "title": "No advantage in the controlled evaluation",
+          "scene": "comparison",
+          "explanation": "The tested selector showed no advantage over the baseline. This is the observed result, not a general claim about all history.",
+          "facts": [
+            [
+              "Condition A",
+              "Baseline monitor"
+            ],
+            [
+              "Condition B",
+              "Monitor + selected history"
+            ],
+            [
+              "Finding",
+              "No advantage observed"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "simworld",
+      "name": "SimWorld",
+      "category": "Embodied-agent evaluation · Q-Lab",
+      "period": "Mar–Jun 2026",
+      "advisor": "With Prof. Lianhui Qin, Murray Kang, and Xiaokang Ye",
+      "heading": "Navigation evaluation and loop recovery.",
+      "summary": "I built navigation evaluation infrastructure and worked on reward shaping, loop detection, and replanning.",
+      "paragraphs": [
+        "I worked on PointNav evaluation infrastructure for embodied agents in Unreal Engine environments.",
+        "I adjusted navigation rewards for revisits and stillness, detected loops from trajectory history, and triggered replanning when agents stopped making progress."
+      ],
+      "chapters": [
+        {
+          "title": "Research setting",
+          "text": [
+            "I worked with Prof. Lianhui Qin, Murray Kang, and Xiaokang Ye at Q-Lab from March to June 2026. My contribution covered PointNav evaluation infrastructure and mechanisms for detecting and responding to stalled navigation.",
+            "The environments were procedurally generated in Unreal Engine. This setting makes the distinction between taking an action and making progress important: a policy can keep producing movement commands while revisiting the same locations."
+          ],
+          "visual": 0
+        },
+        {
+          "title": "Evaluate progress toward a goal.",
+          "text": [
+            "I worked on PointNav evaluation infrastructure in procedurally generated Unreal Engine environments. PointNav asks an agent to navigate to a target location. Repeated visits and long periods of stillness are useful signals because an agent can continue taking actions while failing to approach the goal."
+          ],
+          "visual": 0
+        },
+        {
+          "title": "Use trajectory history to detect loops.",
+          "text": [
+            "A single position does not reveal whether the agent is stuck. I used trajectory history to detect repeated visits and navigation loops. I also adjusted reward shaping for revisits and stillness so the evaluation could account for behavior that consumed steps without useful progress."
+          ],
+          "visual": 1
+        },
+        {
+          "title": "Trigger another plan.",
+          "text": [
+            "When the trajectory indicated that the agent had stopped making progress, I triggered replanning. This connected evaluation to recovery: the system could recognize an unproductive route and attempt a different one. The illustration shows that mechanism, rather than a measured success-rate improvement."
+          ],
+          "visual": 2
+        },
+        {
+          "title": "Evaluation and recovery are connected",
+          "text": [
+            "Reward shaping changes the feedback associated with behavior, while loop detection identifies a pattern in the observed trajectory. Replanning then changes what the agent attempts next. These are separate parts of the navigation loop, and I worked across all three.",
+            "Evaluating the effect of these mechanisms requires looking at the trajectory as well as the final outcome: where an agent revisits, how long it remains still, and what it attempts after replanning. Those observations connect a failed episode to a specific part of the navigation process."
+          ],
+          "visual": 2
+        }
+      ],
+      "stack": [
+        "Unreal Engine",
+        "PointNav"
+      ],
+      "scene": "navigation",
+      "story": [
+        {
+          "title": "Evaluate progress toward a goal.",
+          "text": "I worked on PointNav evaluation infrastructure in procedurally generated Unreal Engine environments. PointNav asks an agent to navigate to a target location. Repeated visits and long periods of stillness are useful signals because an agent can continue taking actions while failing to approach the goal.",
+          "caption": "An agent follows a route through an environment toward a target location."
+        },
+        {
+          "title": "Use trajectory history to detect loops.",
+          "text": "A single position does not reveal whether the agent is stuck. I used trajectory history to detect repeated visits and navigation loops. I also adjusted reward shaping for revisits and stillness so the evaluation could account for behavior that consumed steps without useful progress.",
+          "caption": "Repeated locations reveal a loop that a single observation cannot show."
+        },
+        {
+          "title": "Trigger another plan.",
+          "text": "When the trajectory indicated that the agent had stopped making progress, I triggered replanning. This connected evaluation to recovery: the system could recognize an unproductive route and attempt a different one. The illustration shows that mechanism, rather than a measured success-rate improvement.",
+          "caption": "Loop detection triggers a new route toward the goal."
+        }
+      ],
+      "visuals": [
+        {
+          "title": "Navigate toward the target",
+          "scene": "navigation",
+          "explanation": "PointNav asks an embodied agent to reach a target location in an Unreal Engine environment.",
+          "facts": [
+            [
+              "Input",
+              "Goal location"
+            ],
+            [
+              "Behavior",
+              "Observed trajectory"
+            ],
+            [
+              "Problem",
+              "Movement without progress"
+            ]
+          ]
+        },
+        {
+          "title": "Repeated positions reveal a loop",
+          "scene": "navigation",
+          "explanation": "Trajectory history detects revisits and stillness. A single position cannot show this pattern.",
+          "facts": [
+            [
+              "Evidence",
+              "Trajectory history"
+            ],
+            [
+              "Signals",
+              "Repeated visits + stillness"
+            ],
+            [
+              "Intervention",
+              "Reward shaping + loop detection"
+            ]
+          ]
+        },
+        {
+          "title": "Replan when progress stalls",
+          "scene": "navigation",
+          "explanation": "Loop detection triggers a different plan toward the goal. This diagram illustrates the recovery mechanism.",
+          "facts": [
+            [
+              "Trigger",
+              "Unproductive trajectory"
+            ],
+            [
+              "Response",
+              "Replan the route"
+            ],
+            [
+              "Goal",
+              "Resume progress toward target"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "slug": "apple",
+      "name": "Apple",
+      "category": "Software Engineering Intern · Keyboard Infrastructure",
+      "period": "Jun–Sep 2026",
+      "scene": "keyboard",
+      "heading": "On-device keyboard infrastructure.",
+      "summary": "I worked on an on-device context engine for Smart Autocomplete and Actions, and shipped keyboard fixes for iPhone and iPad.",
+      "paragraphs": [
+        "I interned on Apple’s Keyboard Infrastructure team. I worked in Swift and Objective-C on an on-device context engine for Smart Autocomplete and Actions.",
+        "My work covered context storage and retrieval, request prioritization, cancellation, and context lifetime. I also shipped keyboard bug fixes for iPhone and iPad."
+      ],
+      "detail": "60–80 ms response budget",
+      "chapters": [
+        {
+          "title": "Role and engineering context",
+          "text": [
+            "I joined Apple’s Keyboard Infrastructure team as a Software Engineering Intern from June to September 2026. I worked in Swift and Objective-C on an on-device context engine for Smart Autocomplete and Actions.",
+            "This was infrastructure work within an interactive product: context had to be available when a request needed it, and request handling had to account for input that could change before earlier work completed. The pipeline had a response budget of roughly 60–80 milliseconds."
+          ],
+          "visual": 0
+        },
+        {
+          "title": "Make relevant context available.",
+          "text": [
+            "A suggestion request needs information that is useful for the current interaction. My work covered on-device context storage, retrieval, and context lifetime: how information becomes available to the pipeline and how long it should remain available as the interaction changes."
+          ],
+          "visual": 0
+        },
+        {
+          "title": "Spend the response budget on current work.",
+          "text": [
+            "New input can arrive while earlier requests are still running. I worked on request prioritization and cancellation so the pipeline could manage overlapping requests within its response budget. The engineering problem included deciding which work still mattered and which request no longer needed to finish."
+          ],
+          "visual": 1
+        },
+        {
+          "title": "Ship within the keyboard system.",
+          "text": [
+            "I also shipped keyboard bug fixes for iPhone and iPad and presented the project to engineering leadership. The internship connected context management to an interactive system where delayed or outdated work can affect the next thing a person sees while typing."
+          ],
+          "visual": 2
+        },
+        {
+          "title": "Context lifetime and overlapping requests",
+          "text": [
+            "Storage, retrieval, and lifetime are connected decisions. Retaining context makes it available to later requests, while the system also needs to determine when that information should no longer be used. My work addressed those decisions alongside prioritization and cancellation.",
+            "The practical concern was how to manage useful information and useful work within a short response window. I also shipped keyboard bug fixes for iPhone and iPad and presented the internship project to engineering leadership."
+          ],
+          "visual": 2
+        }
+      ],
+      "kind": "experience",
+      "stack": [
+        "Swift",
+        "Objective-C"
+      ],
+      "story": [
+        {
+          "title": "Make relevant context available.",
+          "text": "A suggestion request needs information that is useful for the current interaction. My work covered on-device context storage, retrieval, and context lifetime: how information becomes available to the pipeline and how long it should remain available as the interaction changes.",
+          "caption": "A keystroke creates a request for relevant on-device context."
+        },
+        {
+          "title": "Spend the response budget on current work.",
+          "text": "New input can arrive while earlier requests are still running. I worked on request prioritization and cancellation so the pipeline could manage overlapping requests within its response budget. The engineering problem included deciding which work still mattered and which request no longer needed to finish.",
+          "caption": "Prioritize the current request and cancel superseded work."
+        },
+        {
+          "title": "Ship within the keyboard system.",
+          "text": "I also shipped keyboard bug fixes for iPhone and iPad and presented the project to engineering leadership. The internship connected context management to an interactive system where delayed or outdated work can affect the next thing a person sees while typing.",
+          "caption": "Context retrieval and request handling operate within a 60–80 ms pipeline budget."
+        }
+      ],
+      "visuals": [
+        {
+          "title": "Retrieve context for the current input",
+          "scene": "keyboard",
+          "explanation": "A keystroke creates a request. The on-device context engine makes relevant information available to the suggestion pipeline.",
+          "facts": [
+            [
+              "Input",
+              "Current keystroke"
+            ],
+            [
+              "Context",
+              "Storage + retrieval"
+            ],
+            [
+              "Lifetime",
+              "How long context remains available"
+            ]
+          ]
+        },
+        {
+          "title": "Cancel work that is no longer current",
+          "scene": "keyboard",
+          "explanation": "New input can supersede an earlier request. Prioritization and cancellation manage overlapping work.",
+          "facts": [
+            [
+              "Current request",
+              "Prioritize useful work"
+            ],
+            [
+              "Older request",
+              "Cancel superseded work"
+            ],
+            [
+              "Constraint",
+              "60–80 ms pipeline response budget"
+            ]
+          ]
+        },
+        {
+          "title": "Return within an interactive budget",
+          "scene": "keyboard",
+          "explanation": "Context management and request handling feed the keyboard’s suggestion pipeline on iPhone and iPad.",
+          "facts": [
+            [
+              "Implementation",
+              "Swift + Objective-C"
+            ],
+            [
+              "Contribution",
+              "Context engine + keyboard fixes"
+            ],
+            [
+              "Timing",
+              "Pipeline budget, not a measured speedup"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "falcon-eye",
+      "name": "Falcon Eye",
+      "category": "Co-founder · Lead Systems Engineer",
+      "period": "Jan 2025 — ongoing",
+      "scene": "terrain",
+      "heading": "Offline aircraft terrain rendering.",
+      "summary": "I co-founded Falcon Eye and built its terrain compression and tiling pipeline.",
+      "paragraphs": [
+        "I co-founded an aircraft synthetic-vision project and led systems engineering. I built the compression and tiling pipeline for more than 40 GB of terrain data.",
+        "The system loaded and decompressed only the tiles needed for the current view, rendering terrain offline at 30 FPS on an STM32H745I-DISCO board."
+      ],
+      "chapters": [
+        {
+          "title": "Problem and role",
+          "text": [
+            "I co-founded Falcon Eye and led systems engineering for an aircraft synthetic-vision prototype. I built its terrain compression and tiling pipeline.",
+            "The project combined an offline dataset exceeding 40 GB with an embedded STM32H745I-DISCO board. The memory available during rendering was only a working set of that data, so the storage representation and the sequence of loads mattered directly to the visible output."
+          ],
+          "visual": 0
+        },
+        {
+          "title": "The dataset cannot be the working set.",
+          "text": [
+            "The terrain source was much larger than the memory available to the renderer. The system needed the data around the current view, rather than the entire map in memory. With no network connection to rely on, the stored terrain also had to be available locally."
+          ],
+          "visual": 0
+        },
+        {
+          "title": "Load and decompress the useful tiles.",
+          "text": [
+            "I built the compression and tiling pipeline. Terrain was compressed for storage, then the tiles needed for the current view were loaded and decompressed. The view therefore determined which part of the dataset became active in memory as the aircraft moved."
+          ],
+          "visual": 1
+        },
+        {
+          "title": "Keep data movement within the frame budget.",
+          "text": [
+            "The system rendered terrain offline at 30 frames per second on the embedded board. At that rate, a frame lasts about 33 milliseconds. Making terrain available to the renderer in time was part of the rendering problem, alongside producing the image itself."
+          ],
+          "visual": 2
+        },
+        {
+          "title": "What the result establishes",
+          "text": [
+            "The demonstrated result was offline terrain rendering at 30 frames per second on an STM32H745I-DISCO board. Compression, tile selection, decompression, and rendering all contributed to making the stored dataset usable within the available hardware budget.",
+            "The systems question that carried into my later work was how to make useful computation fit the resources actually available. In this project, selecting and preparing data for the current view was as important as the rendering computation itself."
+          ],
+          "visual": 2
+        }
+      ],
+      "kind": "experience",
+      "stack": [
+        "STM32H745I-DISCO"
+      ],
+      "story": [
+        {
+          "title": "The dataset cannot be the working set.",
+          "text": "The terrain source was much larger than the memory available to the renderer. The system needed the data around the current view, rather than the entire map in memory. With no network connection to rely on, the stored terrain also had to be available locally.",
+          "caption": "More than 40 GB of source terrain stays outside the active working set."
+        },
+        {
+          "title": "Load and decompress the useful tiles.",
+          "text": "I built the compression and tiling pipeline. Terrain was compressed for storage, then the tiles needed for the current view were loaded and decompressed. The view therefore determined which part of the dataset became active in memory as the aircraft moved.",
+          "caption": "The aircraft’s view selects the tiles that are loaded into memory."
+        },
+        {
+          "title": "Keep data movement within the frame budget.",
+          "text": "The system rendered terrain offline at 30 frames per second on the embedded board. At that rate, a frame lasts about 33 milliseconds. Making terrain available to the renderer in time was part of the rendering problem, alongside producing the image itself.",
+          "caption": "Demonstrated: offline terrain rendering at 30 FPS on the STM32 board."
+        }
+      ],
+      "visuals": [
+        {
+          "title": "A large map, a small working set",
+          "scene": "terrain",
+          "explanation": "The source dataset exceeds 40 GB. Only terrain needed by the current view belongs in active memory.",
+          "facts": [
+            [
+              "Source",
+              "40+ GB terrain dataset"
+            ],
+            [
+              "Constraint",
+              "Offline embedded execution"
+            ],
+            [
+              "Working set",
+              "Only the current view’s tiles"
+            ]
+          ]
+        },
+        {
+          "title": "The view selects the terrain tiles",
+          "scene": "terrain",
+          "explanation": "As the aircraft moves, the pipeline loads and decompresses the selected terrain tiles.",
+          "facts": [
+            [
+              "Storage",
+              "Compressed terrain tiles"
+            ],
+            [
+              "Selection",
+              "Tiles needed for the view"
+            ],
+            [
+              "Memory",
+              "Decompressed active tiles"
+            ]
+          ]
+        },
+        {
+          "title": "Render the active terrain",
+          "scene": "terrain",
+          "explanation": "The prototype rendered terrain offline at 30 FPS on an STM32H745I-DISCO board.",
+          "facts": [
+            [
+              "Hardware",
+              "STM32H745I-DISCO"
+            ],
+            [
+              "Result",
+              "30 FPS"
+            ],
+            [
+              "Frame interval",
+              "About 33 ms"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

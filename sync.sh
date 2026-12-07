@@ -53,3 +53,6 @@ fi
 write_index_json "$work_banners_dir" "*"
 
 node "$ROOT_DIR/scripts/generate-icons.js"
+
+# Build the static site after refreshing the content indexes.
+node "$ROOT_DIR/scripts/build-site.mjs"
