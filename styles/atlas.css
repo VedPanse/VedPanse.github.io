@@ -2402,3 +2402,20 @@ video {
   .detail-visual-frame .atlas-diagram { height: 250px; }
   .detail-visual .atlas-diagram text { font-size: 24px; }
 }
+
+/* Keep navigation and reading graphics in separate sticky layers. */
+:root { --nav-height: 90px; }
+.atlas-header { position: sticky; top: 0; background: var(--paper); }
+html { scroll-padding-top: calc(var(--nav-height) + 24px); }
+.detail-visual { top: calc(var(--nav-height) + 20px); }
+.detail-visual-frame .atlas-diagram { height: min(30svh, 320px); }
+.article-story-sticky { top: calc(var(--nav-height) + 20px); }
+@media (max-width: 999px) { :root { --nav-height: 82px; } }
+@media (max-width: 799px) {
+  .detail-visual, .mobile-story-figure { top: var(--nav-height); }
+  .detail-visual-frame .atlas-diagram { height: 250px; }
+}
+@media (max-width: 700px) {
+  :root { --nav-height: 72px; }
+  .article-story-sticky { top: var(--nav-height); }
+}
