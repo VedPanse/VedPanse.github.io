@@ -68,6 +68,17 @@ assert.deepEqual(
   ["apple", "falcon-eye"],
 );
 const home = fs.readFileSync("index.html", "utf8");
+const archiveRecords = JSON.parse(fs.readFileSync('data/archive-stories.json', 'utf8'));
+for (const [kind, records] of Object.entries(archiveRecords)) {
+  for (const record of records) {
+    const directory = kind === 'experience' ? 'experience' : 'projects';
+    const html = fs.readFileSync(`${directory}/${record.slug}.html`, 'utf8');
+    assert.ok(html.includes('data-detail-story'), `${record.slug}: missing archive scroll story`);
+    assert.equal((html.match(/data-detail-frame=/g) || []).length, 3);
+    assert.ok(!html.includes('Conceptual illustration: Workloads, a finite memory grid'), `${record.slug}: generic fallback diagram`);
+  }
+}
+
 assert.ok(!home.includes('data-story-beat='), 'Homepage should retain concise descriptions');
 for (const [dir, names] of [['projects', ['bhive', 'shardwise', 'daemon']], ['experience', ['apple', 'falcon-eye']], ['research', ['deeptrace', 'simworld']]]) {
   for (const name of names) {

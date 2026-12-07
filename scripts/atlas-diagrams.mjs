@@ -1,3 +1,4 @@
+import { archiveDiagrams, archiveTitles } from "./archive-diagrams.mjs";
 const B = "#1735ff";
 const number = (n) => Math.round(n * 100) / 100;
 const points = (list) => list.map((p) => p.map(number).join(",")).join(" ");
@@ -55,6 +56,7 @@ function route(id, d) {
 }
 function boxOutput() { return `<rect x="265" y="353" width="170" height="72" fill="var(--diagram-paper, #fff)"/><text x="283" y="397">Suggestion pipeline</text>`; }
 const diagrams = {
+  ...archiveDiagrams,
   boot(id) {
     return `${["TF-A", "U-Boot", "Bao", "Bare-metal guest"].map((name,i)=>`<rect x="200" y="${40+i*115}" width="260" height="70" fill="var(--diagram-paper, #fff)"/>${label(330, 82+i*115, name, "middle")}${i<3?arrow(`M330 ${113+i*115}v39`):""}`).join("")}${route(id+"-boot", "M330 112V382")}${label(330, 515, "Completed execution-environment milestone", "middle")}`;
   },
@@ -141,6 +143,7 @@ export function diagram(kind = "memory", id = "diagram") {
     `url(#${id}-arrow)`,
   );
   const titles = {
+    ...archiveTitles,
     boot: "TF-A, U-Boot, Bao, and a running bare-metal guest",
     taskgraph: "Tasks A and B must complete before task C becomes ready",
     quorum: "Planned metadata quorum and separately replicated task artifacts",

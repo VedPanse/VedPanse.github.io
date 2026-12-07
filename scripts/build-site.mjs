@@ -14,6 +14,7 @@ for (const reader of ["blog-post.js", "research-post.js", "work-blog-post.js"])
 const assetVersion = digest(["styles/atlas.css", "scripts/atlas.js", "scripts/article-graphics.js", "scripts/post-page.js"].map(path => fs.readFileSync(path, "utf8")).join("\n"));
 const read = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
 const site = read("data/site.json");
+const archiveSite = read("data/archive-stories.json");
 const esc = (s) =>
   String(s ?? "").replace(
     /[&<>"']/g,
@@ -102,13 +103,13 @@ const awards = `<div class="home-awards"><h3>Selected distinctions.</h3><dl>${[
   ["University of California Integration Bee", "2nd place"]
 ].map(([name, result]) => `<div><dt>${name}</dt><dd>${result}</dd></div>`).join("")}</dl></div>`;
 const projectBand = moreBand("projects", "/projects.html", [
-  ["Huddle", "Bluetooth collaboration · Kotlin Multiplatform", "https://github.com/VedPanse/Huddle"],
+  ["Huddle", "Bluetooth collaboration · Kotlin Multiplatform", "/projects/huddle.html"],
   ["Project archive", "Editors, languages, and other software experiments.", "/projects.html"]
 ]);
 const experienceBand = moreBand("experience", "/work.html", [
-  ["Spuddie", "Long-term memory for an AI companion.", "/work.html"],
-  ["Findability Sciences", "Outlier detection and data validation for ML pipelines.", "/work.html"],
-  ["Venture Shares", "Frontend engineering for market analytics.", "/work.html"]
+  ["Spuddie", "Long-term memory for an AI companion.", "/experience/spuddie.html"],
+  ["Findability Sciences", "Outlier detection and data validation for ML pipelines.", "/experience/findability-sciences.html"],
+  ["Venture Shares", "Frontend engineering for market analytics.", "/experience/venture-shares.html"]
 ]);
 const researchBand = moreBand("research", "/research-notes.html", [
   ["Affordance learning", "Notes on learning which actions an environment allows.", "/research.html?post=affordance-learning"],
@@ -144,7 +145,7 @@ function detailPage(p, research = false) {
       ? "/work.html"
       : "/projects.html";
   const visuals = p.visuals || [{ title: p.heading, scene: p.scene, explanation: p.summary, facts: [] }];
-  let body = `<div class="detail-layout container" data-detail-story data-record-kind="${research ? "research" : p.kind || "project"}"><div class="detail-narrative"><section class="detail-hero"><a class="back-link" href="${url}">← ${research ? "Research" : p.kind === "experience" ? "Experience" : "All projects"}</a>${stackLabel(p)}<h1>${esc(p.name)}</h1>${p.kind === "experience" ? `<p class="experience-role">${esc(p.category)}</p>` : ""}<p class="detail-subtitle">${esc(p.heading)}</p><p class="detail-meta">${esc(p.period)}${p.advisor ? "<br>" + esc(p.advisor) : ""}</p></section><section class="detail-intro"><p>${esc(p.summary)}</p></section><div class="detail-chapters">${p.chapters.map((ch, i) => `<section class="detail-chapter" data-detail-chapter data-visual="${ch.visual ?? Math.min(visuals.length - 1, Math.floor(i * visuals.length / p.chapters.length))}"><h2>${esc(ch.title)}</h2><div>${(Array.isArray(ch.text) ? ch.text : [ch.text]).map(text => `<p>${esc(text)}</p>`).join("")}${ch.boot ? '<ol class="boot-chain"><li>TF-A</li><li>U-Boot</li><li>Bao</li><li>Guest</li></ol>' : ""}</div></section>`).join("")}</div></div><aside class="detail-visual" aria-label="${esc(p.name)} illustrated explanation">${visuals.map((v,i)=>`<figure class="detail-visual-frame" data-detail-frame="${i}" ${i ? "hidden" : ""}><h2>${esc(v.title)}</h2>${diagram(v.scene, "technical-" + p.slug + "-" + i)}<figcaption>${esc(v.explanation)}</figcaption><dl class="visual-facts">${v.facts.map(([name,value])=>`<div><dt>${esc(name)}</dt><dd>${esc(value)}</dd></div>`).join("")}</dl></figure>`).join("")}</aside></div><section class="detail-close container">${p.url ? link(p.url, "View the repository") : link(url, research ? "More research" : p.kind === "experience" ? "All experience" : "More projects")}<a class="text-link" href="/index.html">Back to home ↑</a></section>`;
+  let body = `<div class="detail-layout container" data-detail-story data-record-kind="${research ? "research" : p.kind || "project"}"><div class="detail-narrative"><section class="detail-hero"><a class="back-link" href="${url}">← ${research ? "Research" : p.kind === "experience" ? "Experience" : "All projects"}</a>${stackLabel(p)}<h1>${esc(p.name)}</h1>${p.kind === "experience" ? `<p class="experience-role">${esc(p.category)}</p>` : ""}<p class="detail-subtitle">${esc(p.heading)}</p><p class="detail-meta">${esc(p.period)}${p.advisor ? "<br>" + esc(p.advisor) : ""}</p></section><section class="detail-intro"><p>${esc(p.summary)}</p></section><div class="detail-chapters">${p.chapters.map((ch, i) => `<section class="detail-chapter" data-detail-chapter data-visual="${ch.visual ?? Math.min(visuals.length - 1, Math.floor(i * visuals.length / p.chapters.length))}"><h2>${esc(ch.title)}</h2><div>${(Array.isArray(ch.text) ? ch.text : [ch.text]).map(text => `<p>${esc(text)}</p>`).join("")}${ch.boot ? '<ol class="boot-chain"><li>TF-A</li><li>U-Boot</li><li>Bao</li><li>Guest</li></ol>' : ""}</div></section>`).join("")}</div></div><aside class="detail-visual" aria-label="${esc(p.name)} illustrated explanation">${visuals.map((v,i)=>`<figure class="detail-visual-frame" data-detail-frame="${i}" ${i ? "hidden" : ""}><h2>${esc(v.title)}</h2>${diagram(v.scene, "technical-" + p.slug + "-" + i)}<figcaption>${esc(v.explanation)}</figcaption><dl class="visual-facts">${v.facts.map(([name,value])=>`<div><dt>${esc(name)}</dt><dd>${esc(value)}</dd></div>`).join("")}</dl></figure>`).join("")}</aside></div><section class="detail-close container">${p.url ? link(p.url, /youtu/.test(p.url) ? "Watch the demo" : "View the repository") : link(url, research ? "More research" : p.kind === "experience" ? "All experience" : "More projects")}<a class="text-link" href="/index.html">Back to home ↑</a></section>`;
   return page(p.name, body, {
     description: p.summary,
     bodyClass: "detail-page",
@@ -153,6 +154,10 @@ function detailPage(p, research = false) {
 fs.mkdirSync("experience", { recursive: true });
 for (const p of site.projects)
   fs.writeFileSync("projects/" + p.slug + ".html", detailPage(p));
+for (const p of archiveSite.projects)
+  fs.writeFileSync("projects/" + p.slug + ".html", detailPage(p));
+for (const p of archiveSite.experience)
+  fs.writeFileSync("experience/" + p.slug + ".html", detailPage(p));
 for (const p of site.experience) {
   const output = detailPage(p);
   fs.writeFileSync("experience/" + p.slug + ".html", output);
@@ -176,7 +181,7 @@ const featured = site.projects
 const archived = read("data/projects.json").projects.filter(
   (p) => !allRecords.some((s) => s.name.toLowerCase() === p.name.toLowerCase()),
 );
-const workpage = `<section class="page-title container"><h1>Projects.</h1><p>Software I’m building and projects I’ve completed.</p></section><section class="container work-list">${featured}</section><section class="archive-section container"><h2>More projects.</h2><div class="project-archive">${archived.map((p) => `<article><h3>${esc(p.name)}</h3><p>${esc(p.description.replace(/^is /, "").replace(/^./, (c) => c.toUpperCase()))}</p><p class="meta">${esc(p.stack.slice(0, 4).join(" / "))}</p>${p.url ? link(p.url, "View " + esc(p.name)) : ""}</article>`).join("")}</div></section>`;
+const workpage = `<section class="page-title container"><h1>Projects.</h1><p>Software I’m building and projects I’ve completed.</p></section><section class="container work-list">${featured}</section><section class="archive-section container"><h2>More projects.</h2><div class="project-archive">${archived.map((p) => `<article><h3><a href="/projects/${archiveSite.projects.find(record => record.name === p.name).slug}.html">${esc(p.name)}</a></h3><p>${esc(p.description.replace(/^is /, "").replace(/^./, (c) => c.toUpperCase()))}</p><p class="meta">${esc(p.stack.slice(0, 4).join(" / "))}</p>${link("/projects/" + archiveSite.projects.find(record => record.name === p.name).slug + ".html", "Read about " + esc(p.name))}</article>`).join("")}</div></section>`;
 fs.writeFileSync("projects.html", page("Projects", workpage));
 const experienceRows = site.experience
   .map(
@@ -198,7 +203,7 @@ fs.writeFileSync(
   "work.html",
   page(
     "Experience",
-    `<section class="page-title container"><h1>Experience.</h1><p>Engineering roles and internships.</p></section><section class="container work-list">${experienceRows}</section><section class="container archive-section"><h2>Earlier experience.</h2>${earlierWork.map((p) => `<article class="work-list-row"><h3>${esc(p.title)}</h3><p>${esc(earlierDescriptions[p.title] || p.description)}</p>${link("/work-blog.html?post=" + p.workPostSlug, "Read about " + esc(p.title))}</article>`).join("")}</section>`,
+    `<section class="page-title container"><h1>Experience.</h1><p>Engineering roles and internships.</p></section><section class="container work-list">${experienceRows}</section><section class="container archive-section"><h2>Earlier experience.</h2>${earlierWork.map((p) => `<article class="work-list-row"><h3><a href="/experience/${archiveSite.experience.find(record => record.name === p.title).slug}.html">${esc(p.title)}</a></h3><p>${esc(earlierDescriptions[p.title] || p.description)}</p>${link("/experience/" + archiveSite.experience.find(record => record.name === p.title).slug + ".html", "Read about " + esc(p.title))}</article>`).join("")}</section>`,
   ),
 );
 const notes = read("data/research/feed.json");
