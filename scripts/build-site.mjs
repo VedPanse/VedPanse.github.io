@@ -62,7 +62,7 @@ const mainExperience = site.experience;
 const allRecords = [...site.projects, ...site.experience];
 const stackLabel = (p) =>
   `<p class="eyebrow stack-label">${esc(p.stack?.length ? p.stack.join(" · ") : p.advisor || p.category)}</p>`;
-const personalText = `<p>I grew up in Aurangabad, India. I study Mathematics–Computer Science and Data Science at the University of California and expect to graduate in June 2027.</p><p>My work focuses on embedded systems, distributed execution, and AI accelerator runtimes. I’m interested in how scheduling and data movement affect performance when compute, memory, and latency are constrained.</p>`;
+const personalText = `<p>I study Mathematics–Computer Science and Data Science at the University of California and expect to graduate in June 2027.</p><p>My work focuses on embedded systems, distributed execution, and AI accelerator runtimes. I’m interested in how scheduling and data movement affect performance when compute, memory, and latency are constrained.</p>`;
 const interestsText = `<p>${esc(site.interests)}</p>`;
 const writingSummaries = {
   "where-from-where-to":

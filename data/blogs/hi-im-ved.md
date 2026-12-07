@@ -6,7 +6,7 @@ excerpt: My background, current projects, and interests outside work.
 ---
 # Hi, I'm Ved.
 
-I grew up in Aurangabad, India. I study Mathematics–Computer Science and Data Science at the University of California and expect to graduate in June 2027.
+I study Mathematics–Computer Science and Data Science at the University of California and expect to graduate in June 2027.
 
 I’m building BHive, a runtime for programmable AI accelerators, and Shardwise, a distributed execution engine in Rust. I also work on agent monitoring with Prof. Babak Salimi.
 
