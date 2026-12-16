@@ -222,26 +222,12 @@ export const initPostPage = async ({
   }
 
   const response = await fetch(`${directory}/${slug}.md`);
-  let summaries = [];
-
-  try {
-    summaries = await loadSummaries({ directory, indexUrl, defaultLabel });
-  } catch {
-    summaries = [];
-  }
+  const summariesPromise = loadSummaries({ directory, indexUrl, defaultLabel }).catch(() => []);
 
   if (!response.ok) {
     redirectToNotFound(notFoundUrl);
     return;
   }
-
-  renderLeftRail({
-    items: summaries,
-    activeSlug: slug,
-    postUrl,
-    topicBrowseHref,
-    topicAriaLabel,
-  });
 
   const markdown = await response.text();
   const { meta, body } = parseFrontMatter(markdown);
@@ -261,13 +247,13 @@ export const initPostPage = async ({
 
   renderContent(parseMarkdown(body));
   initArticleGraphic(document.querySelector("[data-blog-content]"), slug);
-  renderPostNavigation({
-    items: summaries,
-    activeSlug: slug,
-    postUrl,
-  });
 
   if (enableCopyPage) {
     initCopyPage();
   }
+
+  // Archive navigation loads independently of the requested article.
+  const summaries = await summariesPromise;
+  renderLeftRail({ items: summaries, activeSlug: slug, postUrl, topicBrowseHref, topicAriaLabel });
+  renderPostNavigation({ items: summaries, activeSlug: slug, postUrl });
 };

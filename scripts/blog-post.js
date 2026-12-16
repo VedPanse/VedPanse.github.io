@@ -1,4 +1,4 @@
-import { initPostPage } from "./post-page.js?v=8edb35571eb9";
+import { initPostPage } from "./post-page.js?v=4eb206de6c09";
 import "./footer.js";
 
 initPostPage({
