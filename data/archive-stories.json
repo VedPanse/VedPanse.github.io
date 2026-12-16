@@ -1,0 +1,1661 @@
+{
+  "projects": [
+    {
+      "slug": "huddle",
+      "name": "Huddle",
+      "category": "Project",
+      "period": "",
+      "scene": "archive-huddle",
+      "stack": [
+        "Kotlin",
+        "Jetpack Compose",
+        "Android",
+        "Swift"
+      ],
+      "heading": "A shared canvas over Bluetooth.",
+      "summary": "Shares a whiteboard across nearby devices over Bluetooth, without Wi-Fi or mobile data.",
+      "chapters": [
+        {
+          "title": "Problem and context",
+          "text": [
+            "Drawing together should not depend on Wi-Fi, mobile data, or a cloud connection. Huddle shares a canvas between nearby devices over Bluetooth."
+          ],
+          "visual": 0
+        },
+        {
+          "title": "Implementation",
+          "text": [
+            "The shared interface is built with Kotlin Multiplatform and Compose Multiplatform. Discovery and invitations establish the session, and shared canvas rules coordinate edits and per-person undo."
+          ],
+          "visual": 1
+        },
+        {
+          "title": "Behavior and scope",
+          "text": [
+            "Local storage retains private drafts and shared archives. The project combines a shared canvas with notes, photos, file sharing, and games across mobile and desktop."
+          ],
+          "visual": 2
+        }
+      ],
+      "url": "https://github.com/VedPanse/Huddle",
+      "visuals": [
+        {
+          "title": "Nearby devices",
+          "scene": "archive-huddle",
+          "explanation": "Drawing together should not depend on Wi-Fi, mobile data, or a cloud connection. Huddle shares a canvas between nearby devices over Bluetooth.",
+          "facts": [
+            [
+              "Input",
+              "Nearby devices"
+            ],
+            [
+              "Processing",
+              "Bluetooth canvas"
+            ],
+            [
+              "Output",
+              "Shared edits"
+            ]
+          ]
+        },
+        {
+          "title": "Bluetooth canvas",
+          "scene": "archive-huddle",
+          "explanation": "The shared interface is built with Kotlin Multiplatform and Compose Multiplatform. Discovery and invitations establish the session, and shared canvas rules coordinate edits and per-person undo.",
+          "facts": [
+            [
+              "Input",
+              "Nearby devices"
+            ],
+            [
+              "Processing",
+              "Bluetooth canvas"
+            ],
+            [
+              "Output",
+              "Shared edits"
+            ]
+          ]
+        },
+        {
+          "title": "Shared edits",
+          "scene": "archive-huddle",
+          "explanation": "Local storage retains private drafts and shared archives. The project combines a shared canvas with notes, photos, file sharing, and games across mobile and desktop.",
+          "facts": [
+            [
+              "Input",
+              "Nearby devices"
+            ],
+            [
+              "Processing",
+              "Bluetooth canvas"
+            ],
+            [
+              "Output",
+              "Shared edits"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "friday",
+      "name": "Friday",
+      "category": "Project",
+      "period": "",
+      "scene": "archive-friday",
+      "stack": [
+        "Swift"
+      ],
+      "heading": "A native macOS assistant with local context.",
+      "summary": "Brings local memory, Calendar and Mail context, and screen-aware prompts into a native macOS assistant.",
+      "chapters": [
+        {
+          "title": "Problem and context",
+          "text": [
+            "Friday is a native macOS assistant for bringing personal context into decisions about what to focus on next. The interface combines SwiftUI islands and a Home dashboard."
+          ],
+          "visual": 0
+        },
+        {
+          "title": "Implementation",
+          "text": [
+            "The app combines local Calendar and Mail context, persistent preferences, and explicit screen-aware prompts. It can use configured OpenAI responses or an available Apple Foundation Models fallback."
+          ],
+          "visual": 1
+        },
+        {
+          "title": "Behavior and scope",
+          "text": [
+            "Widgets and local notifications surface suggestions. The current app recommends actions; it does not autonomously edit calendars, tasks, or email."
+          ],
+          "visual": 2
+        }
+      ],
+      "url": "https://github.com/VedPanse/Friday",
+      "visuals": [
+        {
+          "title": "Calendar + Mail",
+          "scene": "archive-friday",
+          "explanation": "Friday is a native macOS assistant for bringing personal context into decisions about what to focus on next. The interface combines SwiftUI islands and a Home dashboard.",
+          "facts": [
+            [
+              "Input",
+              "Calendar + Mail"
+            ],
+            [
+              "Processing",
+              "Local context"
+            ],
+            [
+              "Output",
+              "Suggested actions"
+            ]
+          ]
+        },
+        {
+          "title": "Local context",
+          "scene": "archive-friday",
+          "explanation": "The app combines local Calendar and Mail context, persistent preferences, and explicit screen-aware prompts. It can use configured OpenAI responses or an available Apple Foundation Models fallback.",
+          "facts": [
+            [
+              "Input",
+              "Calendar + Mail"
+            ],
+            [
+              "Processing",
+              "Local context"
+            ],
+            [
+              "Output",
+              "Suggested actions"
+            ]
+          ]
+        },
+        {
+          "title": "Suggested actions",
+          "scene": "archive-friday",
+          "explanation": "Widgets and local notifications surface suggestions. The current app recommends actions; it does not autonomously edit calendars, tasks, or email.",
+          "facts": [
+            [
+              "Input",
+              "Calendar + Mail"
+            ],
+            [
+              "Processing",
+              "Local context"
+            ],
+            [
+              "Output",
+              "Suggested actions"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ion",
+      "name": "Ion",
+      "category": "Project",
+      "period": "",
+      "scene": "archive-ion",
+      "stack": [
+        "Rust",
+        "Tauri",
+        "React",
+        "HTML",
+        "CSS",
+        "Microsoft Azure"
+      ],
+      "heading": "Connection graphs and 3D wiring diagrams.",
+      "summary": "Builds connection graphs from detected hardware and turns them into live 3D wiring blueprints.",
+      "chapters": [
+        {
+          "title": "Problem and context",
+          "text": [
+            "Connecting a microcontroller and its peripherals is a topology problem: the system needs to understand which components are present and how they should connect."
+          ],
+          "visual": 0
+        },
+        {
+          "title": "Implementation",
+          "text": [
+            "Ion constructs a connection graph from detected hardware and renders that graph as a live 3D wiring blueprint. Validation checks the inferred connections against safety constraints."
+          ],
+          "visual": 1
+        },
+        {
+          "title": "Behavior and scope",
+          "text": [
+            "The inferred topology also supports starter firmware generation. The interface connects a structured hardware model to visual assembly feedback."
+          ],
+          "visual": 2
+        }
+      ],
+      "url": "https://youtu.be/sX_8WW7cI7I",
+      "visuals": [
+        {
+          "title": "Detected hardware",
+          "scene": "archive-ion",
+          "explanation": "Connecting a microcontroller and its peripherals is a topology problem: the system needs to understand which components are present and how they should connect.",
+          "facts": [
+            [
+              "Input",
+              "Detected hardware"
+            ],
+            [
+              "Processing",
+              "Connection graph"
+            ],
+            [
+              "Output",
+              "3D wiring view"
+            ]
+          ]
+        },
+        {
+          "title": "Connection graph",
+          "scene": "archive-ion",
+          "explanation": "Ion constructs a connection graph from detected hardware and renders that graph as a live 3D wiring blueprint. Validation checks the inferred connections against safety constraints.",
+          "facts": [
+            [
+              "Input",
+              "Detected hardware"
+            ],
+            [
+              "Processing",
+              "Connection graph"
+            ],
+            [
+              "Output",
+              "3D wiring view"
+            ]
+          ]
+        },
+        {
+          "title": "3D wiring view",
+          "scene": "archive-ion",
+          "explanation": "The inferred topology also supports starter firmware generation. The interface connects a structured hardware model to visual assembly feedback.",
+          "facts": [
+            [
+              "Input",
+              "Detected hardware"
+            ],
+            [
+              "Processing",
+              "Connection graph"
+            ],
+            [
+              "Output",
+              "3D wiring view"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "javelinlang",
+      "name": "JavelinLang",
+      "category": "Project",
+      "period": "",
+      "scene": "archive-javelinlang",
+      "stack": [
+        "Python",
+        "LLVM",
+        "Rust"
+      ],
+      "heading": "A declarative language for native interfaces.",
+      "summary": "Compiles a Python-based language for declarative interfaces into native applications using LLVM.",
+      "chapters": [
+        {
+          "title": "Problem and context",
+          "text": [
+            "JavelinLang explores whether a Python-based declarative language can describe a native user interface without making the author write the rendering machinery directly."
+          ],
+          "visual": 0
+        },
+        {
+          "title": "Implementation",
+          "text": [
+            "The language represents interface intent with composable, state-driven constructs and uses LLVM in its compilation path. The architecture separates that description from lower-level rendering."
+          ],
+          "visual": 1
+        },
+        {
+          "title": "Behavior and scope",
+          "text": [
+            "The project examines the tradeoff between a concise interface language and control over compiled execution. It is an exploration of language and framework design."
+          ],
+          "visual": 2
+        }
+      ],
+      "url": "",
+      "visuals": [
+        {
+          "title": "Python UI DSL",
+          "scene": "archive-javelinlang",
+          "explanation": "JavelinLang explores whether a Python-based declarative language can describe a native user interface without making the author write the rendering machinery directly.",
+          "facts": [
+            [
+              "Input",
+              "Python UI DSL"
+            ],
+            [
+              "Processing",
+              "LLVM compilation"
+            ],
+            [
+              "Output",
+              "Native application"
+            ]
+          ]
+        },
+        {
+          "title": "LLVM compilation",
+          "scene": "archive-javelinlang",
+          "explanation": "The language represents interface intent with composable, state-driven constructs and uses LLVM in its compilation path. The architecture separates that description from lower-level rendering.",
+          "facts": [
+            [
+              "Input",
+              "Python UI DSL"
+            ],
+            [
+              "Processing",
+              "LLVM compilation"
+            ],
+            [
+              "Output",
+              "Native application"
+            ]
+          ]
+        },
+        {
+          "title": "Native application",
+          "scene": "archive-javelinlang",
+          "explanation": "The project examines the tradeoff between a concise interface language and control over compiled execution. It is an exploration of language and framework design.",
+          "facts": [
+            [
+              "Input",
+              "Python UI DSL"
+            ],
+            [
+              "Processing",
+              "LLVM compilation"
+            ],
+            [
+              "Output",
+              "Native application"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "rocket-avionics",
+      "name": "Rocket Avionics",
+      "category": "Project",
+      "period": "",
+      "scene": "archive-rocket-avionics",
+      "stack": [
+        "C++"
+      ],
+      "heading": "Sensor processing and flight telemetry in C++.",
+      "summary": "Handles real-time telemetry, sensor integration, and onboard data processing in C++.",
+      "chapters": [
+        {
+          "title": "Problem and context",
+          "text": [
+            "Flight software needs to acquire sensor measurements and process them within the timing constraints of the vehicle. Rocket Avionics is a C++ project developed for the Rocket Propulsion Laboratory."
+          ],
+          "visual": 0
+        },
+        {
+          "title": "Implementation",
+          "text": [
+            "The system handles telemetry acquisition, sensor integration, and onboard data processing. Its design concerns include predictable execution and low-latency communication."
+          ],
+          "visual": 1
+        },
+        {
+          "title": "Behavior and scope",
+          "text": [
+            "The project connects hardware interfaces to real-time software behavior. Its scope on this site is the flight-software work described here."
+          ],
+          "visual": 2
+        }
+      ],
+      "url": "",
+      "visuals": [
+        {
+          "title": "Onboard sensors",
+          "scene": "archive-rocket-avionics",
+          "explanation": "Flight software needs to acquire sensor measurements and process them within the timing constraints of the vehicle. Rocket Avionics is a C++ project developed for the Rocket Propulsion Laboratory.",
+          "facts": [
+            [
+              "Input",
+              "Onboard sensors"
+            ],
+            [
+              "Processing",
+              "C++ processing"
+            ],
+            [
+              "Output",
+              "Flight telemetry"
+            ]
+          ]
+        },
+        {
+          "title": "C++ processing",
+          "scene": "archive-rocket-avionics",
+          "explanation": "The system handles telemetry acquisition, sensor integration, and onboard data processing. Its design concerns include predictable execution and low-latency communication.",
+          "facts": [
+            [
+              "Input",
+              "Onboard sensors"
+            ],
+            [
+              "Processing",
+              "C++ processing"
+            ],
+            [
+              "Output",
+              "Flight telemetry"
+            ]
+          ]
+        },
+        {
+          "title": "Flight telemetry",
+          "scene": "archive-rocket-avionics",
+          "explanation": "The project connects hardware interfaces to real-time software behavior. Its scope on this site is the flight-software work described here.",
+          "facts": [
+            [
+              "Input",
+              "Onboard sensors"
+            ],
+            [
+              "Processing",
+              "C++ processing"
+            ],
+            [
+              "Output",
+              "Flight telemetry"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "strata",
+      "name": "Strata",
+      "category": "Project",
+      "period": "",
+      "scene": "archive-strata",
+      "stack": [
+        "Kotlin",
+        "Python",
+        "Android",
+        "Jetpack Compose"
+      ],
+      "heading": "Tool workflows across personal services.",
+      "summary": "Connects email, calendars, reminders, and other services through a cross-platform agent runtime.",
+      "chapters": [
+        {
+          "title": "Problem and context",
+          "text": [
+            "A request involving email, calendars, and reminders can require several dependent operations. Strata represents these requests as tool-calling workflows across personal services."
+          ],
+          "visual": 0
+        },
+        {
+          "title": "Implementation",
+          "text": [
+            "A semantic retrieval layer selects relevant service capabilities. A workflow harness passes the result of an earlier action into the inputs of later dependent actions."
+          ],
+          "visual": 1
+        },
+        {
+          "title": "Behavior and scope",
+          "text": [
+            "The runtime supports desktop, mobile, and web clients. Its central concern is coordinating service access and intermediate results across a sequence of actions."
+          ],
+          "visual": 2
+        }
+      ],
+      "url": "https://github.com/VedPanse/Strata",
+      "visuals": [
+        {
+          "title": "User request",
+          "scene": "archive-strata",
+          "explanation": "A request involving email, calendars, and reminders can require several dependent operations. Strata represents these requests as tool-calling workflows across personal services.",
+          "facts": [
+            [
+              "Input",
+              "User request"
+            ],
+            [
+              "Processing",
+              "Dependent tools"
+            ],
+            [
+              "Output",
+              "Service actions"
+            ]
+          ]
+        },
+        {
+          "title": "Dependent tools",
+          "scene": "archive-strata",
+          "explanation": "A semantic retrieval layer selects relevant service capabilities. A workflow harness passes the result of an earlier action into the inputs of later dependent actions.",
+          "facts": [
+            [
+              "Input",
+              "User request"
+            ],
+            [
+              "Processing",
+              "Dependent tools"
+            ],
+            [
+              "Output",
+              "Service actions"
+            ]
+          ]
+        },
+        {
+          "title": "Service actions",
+          "scene": "archive-strata",
+          "explanation": "The runtime supports desktop, mobile, and web clients. Its central concern is coordinating service access and intermediate results across a sequence of actions.",
+          "facts": [
+            [
+              "Input",
+              "User request"
+            ],
+            [
+              "Processing",
+              "Dependent tools"
+            ],
+            [
+              "Output",
+              "Service actions"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "veditor",
+      "name": "Veditor",
+      "category": "Project",
+      "period": "",
+      "scene": "archive-veditor",
+      "stack": [
+        "Rust"
+      ],
+      "heading": "A terminal editor, shell, and project workspace.",
+      "summary": "Puts an editor, shell, project tree, previews, and an AI workflow pane into one Rust terminal application.",
+      "chapters": [
+        {
+          "title": "Problem and context",
+          "text": [
+            "Veditor brings code editing, navigation, execution, and previews into a Rust terminal application. The goal is to keep common development operations in one interface."
+          ],
+          "visual": 0
+        },
+        {
+          "title": "Implementation",
+          "text": [
+            "The app embeds Neovim and a shell alongside a project tree, previews, and an AI workflow pane. It supports Markdown-aware chat and previews for images, PDFs, notebooks, and README files."
+          ],
+          "visual": 1
+        },
+        {
+          "title": "Behavior and scope",
+          "text": [
+            "Session restoration and file-change updates keep the workspace usable across restarts and external edits. The project explores how much of a development workflow can remain within a terminal."
+          ],
+          "visual": 2
+        }
+      ],
+      "url": "https://github.com/VedPanse/veditor",
+      "visuals": [
+        {
+          "title": "Project + files",
+          "scene": "archive-veditor",
+          "explanation": "Veditor brings code editing, navigation, execution, and previews into a Rust terminal application. The goal is to keep common development operations in one interface.",
+          "facts": [
+            [
+              "Input",
+              "Project + files"
+            ],
+            [
+              "Processing",
+              "Editor and shell"
+            ],
+            [
+              "Output",
+              "Preview + workflow"
+            ]
+          ]
+        },
+        {
+          "title": "Editor and shell",
+          "scene": "archive-veditor",
+          "explanation": "The app embeds Neovim and a shell alongside a project tree, previews, and an AI workflow pane. It supports Markdown-aware chat and previews for images, PDFs, notebooks, and README files.",
+          "facts": [
+            [
+              "Input",
+              "Project + files"
+            ],
+            [
+              "Processing",
+              "Editor and shell"
+            ],
+            [
+              "Output",
+              "Preview + workflow"
+            ]
+          ]
+        },
+        {
+          "title": "Preview + workflow",
+          "scene": "archive-veditor",
+          "explanation": "Session restoration and file-change updates keep the workspace usable across restarts and external edits. The project explores how much of a development workflow can remain within a terminal.",
+          "facts": [
+            [
+              "Input",
+              "Project + files"
+            ],
+            [
+              "Processing",
+              "Editor and shell"
+            ],
+            [
+              "Output",
+              "Preview + workflow"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "smart-wild",
+      "name": "Smart Wild",
+      "category": "Project",
+      "period": "",
+      "scene": "archive-smart-wild",
+      "stack": [
+        "Go",
+        "Flutter",
+        "SQL",
+        "Dart",
+        "Python",
+        "Raspberry Pi",
+        "Rust",
+        "Tauri",
+        "JavaScript",
+        "Android",
+        "Swift",
+        "AWK"
+      ],
+      "heading": "Camera-based wildlife and roadside hazard monitoring.",
+      "summary": "Detects wildlife and roadside hazards from camera streams, logs incidents, and sends live alerts.",
+      "chapters": [
+        {
+          "title": "Problem and context",
+          "text": [
+            "Smart Wild monitors live camera streams for wildlife and roadside hazards. Raspberry Pi edge cameras supply video to cloud-hosted inference."
+          ],
+          "visual": 0
+        },
+        {
+          "title": "Implementation",
+          "text": [
+            "An orchestration layer records detected incidents in PostgreSQL and broadcasts alerts through WebSockets to connected clients. The system can also trigger edge speakers and LED signals."
+          ],
+          "visual": 1
+        },
+        {
+          "title": "Behavior and scope",
+          "text": [
+            "A dashboard supports analysis of incident locations and times. The architecture separates video inference from incident coordination and the interfaces used to respond to events."
+          ],
+          "visual": 2
+        }
+      ],
+      "url": "https://github.com/VedPanse/smart-wild",
+      "visuals": [
+        {
+          "title": "Edge camera",
+          "scene": "archive-smart-wild",
+          "explanation": "Smart Wild monitors live camera streams for wildlife and roadside hazards. Raspberry Pi edge cameras supply video to cloud-hosted inference.",
+          "facts": [
+            [
+              "Input",
+              "Edge camera"
+            ],
+            [
+              "Processing",
+              "Hazard detection"
+            ],
+            [
+              "Output",
+              "Incident + alerts"
+            ]
+          ]
+        },
+        {
+          "title": "Hazard detection",
+          "scene": "archive-smart-wild",
+          "explanation": "An orchestration layer records detected incidents in PostgreSQL and broadcasts alerts through WebSockets to connected clients. The system can also trigger edge speakers and LED signals.",
+          "facts": [
+            [
+              "Input",
+              "Edge camera"
+            ],
+            [
+              "Processing",
+              "Hazard detection"
+            ],
+            [
+              "Output",
+              "Incident + alerts"
+            ]
+          ]
+        },
+        {
+          "title": "Incident + alerts",
+          "scene": "archive-smart-wild",
+          "explanation": "A dashboard supports analysis of incident locations and times. The architecture separates video inference from incident coordination and the interfaces used to respond to events.",
+          "facts": [
+            [
+              "Input",
+              "Edge camera"
+            ],
+            [
+              "Processing",
+              "Hazard detection"
+            ],
+            [
+              "Output",
+              "Incident + alerts"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "arc",
+      "name": "Arc",
+      "category": "Project",
+      "period": "",
+      "scene": "archive-arc",
+      "stack": [
+        "Kotlin",
+        "Jetpack Compose",
+        "Android",
+        "Google Cloud Platform",
+        "Go",
+        "SQL"
+      ],
+      "heading": "Natural-language requests as task graphs.",
+      "summary": "Turns natural-language requests into task graphs with dependencies and time constraints.",
+      "chapters": [
+        {
+          "title": "Problem and context",
+          "text": [
+            "A request can contain several tasks with dependencies, partial ordering, and time constraints. Arc converts that intent into a structured task representation."
+          ],
+          "visual": 0
+        },
+        {
+          "title": "Implementation",
+          "text": [
+            "Classification and planning separate conversational input from the task graph. The representation can then be rendered and scheduled across interfaces."
+          ],
+          "visual": 1
+        },
+        {
+          "title": "Behavior and scope",
+          "text": [
+            "The project explores adaptive rescheduling as constraints change. Its focus is the translation from an informal request to explicit tasks and dependencies."
+          ],
+          "visual": 2
+        }
+      ],
+      "url": "",
+      "visuals": [
+        {
+          "title": "Natural language",
+          "scene": "archive-arc",
+          "explanation": "A request can contain several tasks with dependencies, partial ordering, and time constraints. Arc converts that intent into a structured task representation.",
+          "facts": [
+            [
+              "Input",
+              "Natural language"
+            ],
+            [
+              "Processing",
+              "Task graph"
+            ],
+            [
+              "Output",
+              "Schedule"
+            ]
+          ]
+        },
+        {
+          "title": "Task graph",
+          "scene": "archive-arc",
+          "explanation": "Classification and planning separate conversational input from the task graph. The representation can then be rendered and scheduled across interfaces.",
+          "facts": [
+            [
+              "Input",
+              "Natural language"
+            ],
+            [
+              "Processing",
+              "Task graph"
+            ],
+            [
+              "Output",
+              "Schedule"
+            ]
+          ]
+        },
+        {
+          "title": "Schedule",
+          "scene": "archive-arc",
+          "explanation": "The project explores adaptive rescheduling as constraints change. Its focus is the translation from an informal request to explicit tasks and dependencies.",
+          "facts": [
+            [
+              "Input",
+              "Natural language"
+            ],
+            [
+              "Processing",
+              "Task graph"
+            ],
+            [
+              "Output",
+              "Schedule"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "tool-registry",
+      "name": "Tool Registry",
+      "category": "Project",
+      "period": "",
+      "scene": "archive-tool-registry",
+      "stack": [
+        "Go",
+        "Java Springboot",
+        "Java",
+        "Amazon Web Services",
+        "SQL"
+      ],
+      "heading": "Capability discovery through structured tool schemas.",
+      "summary": "Describes tools with input/output schemas so agents can find and invoke relevant capabilities.",
+      "chapters": [
+        {
+          "title": "Problem and context",
+          "text": [
+            "An agent needs a way to find a relevant capability without loading an entire catalog of API documentation into its context. Tool Registry separates discovery from invocation."
+          ],
+          "visual": 0
+        },
+        {
+          "title": "Implementation",
+          "text": [
+            "Each tool is described by its intent, input and output schemas, constraints, and small examples. Retrieval selects the descriptions relevant to the current task."
+          ],
+          "visual": 1
+        },
+        {
+          "title": "Behavior and scope",
+          "text": [
+            "The resulting contract gives the caller a structured account of what to provide and what to expect back. The same approach can describe APIs, services, or device functions."
+          ],
+          "visual": 2
+        }
+      ],
+      "url": "",
+      "visuals": [
+        {
+          "title": "Task intent",
+          "scene": "archive-tool-registry",
+          "explanation": "An agent needs a way to find a relevant capability without loading an entire catalog of API documentation into its context. Tool Registry separates discovery from invocation.",
+          "facts": [
+            [
+              "Input",
+              "Task intent"
+            ],
+            [
+              "Processing",
+              "Capability lookup"
+            ],
+            [
+              "Output",
+              "Typed tool call"
+            ]
+          ]
+        },
+        {
+          "title": "Capability lookup",
+          "scene": "archive-tool-registry",
+          "explanation": "Each tool is described by its intent, input and output schemas, constraints, and small examples. Retrieval selects the descriptions relevant to the current task.",
+          "facts": [
+            [
+              "Input",
+              "Task intent"
+            ],
+            [
+              "Processing",
+              "Capability lookup"
+            ],
+            [
+              "Output",
+              "Typed tool call"
+            ]
+          ]
+        },
+        {
+          "title": "Typed tool call",
+          "scene": "archive-tool-registry",
+          "explanation": "The resulting contract gives the caller a structured account of what to provide and what to expect back. The same approach can describe APIs, services, or device functions.",
+          "facts": [
+            [
+              "Input",
+              "Task intent"
+            ],
+            [
+              "Processing",
+              "Capability lookup"
+            ],
+            [
+              "Output",
+              "Typed tool call"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "pulse",
+      "name": "Pulse",
+      "category": "Project",
+      "period": "",
+      "scene": "archive-pulse",
+      "stack": [
+        "Kotlin",
+        "Jetpack Compose",
+        "Android",
+        "Swift"
+      ],
+      "heading": "Nearby device presence from radio patterns.",
+      "summary": "Looks for probable nearby device presence from radio-signal patterns over time, without identifying people.",
+      "chapters": [
+        {
+          "title": "Problem and context",
+          "text": [
+            "A single radio observation is weak evidence that a device remains nearby. Pulse examines persistence, stability, clustering, and movement in short-range radio signals over time."
+          ],
+          "visual": 0
+        },
+        {
+          "title": "Implementation",
+          "text": [
+            "The app uses those temporal patterns to infer probable nearby device presence when visibility or connectivity is limited. It is built for Android and iOS with Kotlin Multiplatform."
+          ],
+          "visual": 1
+        },
+        {
+          "title": "Behavior and scope",
+          "text": [
+            "The design works offline and does not identify people. The output is a presence inference, rather than an identity or a precise location claim."
+          ],
+          "visual": 2
+        }
+      ],
+      "url": "https://github.com/VedPanse/Pulse",
+      "visuals": [
+        {
+          "title": "Radio samples",
+          "scene": "archive-pulse",
+          "explanation": "A single radio observation is weak evidence that a device remains nearby. Pulse examines persistence, stability, clustering, and movement in short-range radio signals over time.",
+          "facts": [
+            [
+              "Input",
+              "Radio samples"
+            ],
+            [
+              "Processing",
+              "Temporal patterns"
+            ],
+            [
+              "Output",
+              "Probable presence"
+            ]
+          ]
+        },
+        {
+          "title": "Temporal patterns",
+          "scene": "archive-pulse",
+          "explanation": "The app uses those temporal patterns to infer probable nearby device presence when visibility or connectivity is limited. It is built for Android and iOS with Kotlin Multiplatform.",
+          "facts": [
+            [
+              "Input",
+              "Radio samples"
+            ],
+            [
+              "Processing",
+              "Temporal patterns"
+            ],
+            [
+              "Output",
+              "Probable presence"
+            ]
+          ]
+        },
+        {
+          "title": "Probable presence",
+          "scene": "archive-pulse",
+          "explanation": "The design works offline and does not identify people. The output is a presence inference, rather than an identity or a precise location claim.",
+          "facts": [
+            [
+              "Input",
+              "Radio samples"
+            ],
+            [
+              "Processing",
+              "Temporal patterns"
+            ],
+            [
+              "Output",
+              "Probable presence"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "balance",
+      "name": "Balance",
+      "category": "Project",
+      "period": "",
+      "scene": "archive-balance",
+      "stack": [
+        "Kotlin",
+        "Jetpack Compose",
+        "Swift",
+        "Android"
+      ],
+      "heading": "Payment strategies from rewards and costs.",
+      "summary": "Compares credit-card reward rules and costs to choose a payment strategy.",
+      "chapters": [
+        {
+          "title": "Problem and context",
+          "text": [
+            "Choosing a payment instrument involves more than the advertised reward rate. Balance compares card rules and costs against transaction and user constraints."
+          ],
+          "visual": 0
+        },
+        {
+          "title": "Implementation",
+          "text": [
+            "The system models reward structures, fees, credit limits, and preferences to evaluate candidate payment strategies. Shared Kotlin Multiplatform logic supports mobile interfaces."
+          ],
+          "visual": 1
+        },
+        {
+          "title": "Behavior and scope",
+          "text": [
+            "The project explores how to express the decision as an optimization problem. The useful output is the strategy selected under the supplied rules and constraints."
+          ],
+          "visual": 2
+        }
+      ],
+      "url": "https://github.com/VedPanse/balance",
+      "visuals": [
+        {
+          "title": "Transaction",
+          "scene": "archive-balance",
+          "explanation": "Choosing a payment instrument involves more than the advertised reward rate. Balance compares card rules and costs against transaction and user constraints.",
+          "facts": [
+            [
+              "Input",
+              "Transaction"
+            ],
+            [
+              "Processing",
+              "Reward + fee rules"
+            ],
+            [
+              "Output",
+              "Payment strategy"
+            ]
+          ]
+        },
+        {
+          "title": "Reward + fee rules",
+          "scene": "archive-balance",
+          "explanation": "The system models reward structures, fees, credit limits, and preferences to evaluate candidate payment strategies. Shared Kotlin Multiplatform logic supports mobile interfaces.",
+          "facts": [
+            [
+              "Input",
+              "Transaction"
+            ],
+            [
+              "Processing",
+              "Reward + fee rules"
+            ],
+            [
+              "Output",
+              "Payment strategy"
+            ]
+          ]
+        },
+        {
+          "title": "Payment strategy",
+          "scene": "archive-balance",
+          "explanation": "The project explores how to express the decision as an optimization problem. The useful output is the strategy selected under the supplied rules and constraints.",
+          "facts": [
+            [
+              "Input",
+              "Transaction"
+            ],
+            [
+              "Processing",
+              "Reward + fee rules"
+            ],
+            [
+              "Output",
+              "Payment strategy"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "orbitfm",
+      "name": "OrbitFM",
+      "category": "Project",
+      "period": "",
+      "scene": "archive-orbitfm",
+      "stack": [
+        "Rust",
+        "Tauri",
+        "React",
+        "TypeScript",
+        "SQL"
+      ],
+      "heading": "ISS tracking, pass prediction, and recording.",
+      "summary": "Tracks the ISS, predicts passes, and records audio. Direct SDR reception is a planned integration.",
+      "chapters": [
+        {
+          "title": "Problem and context",
+          "text": [
+            "OrbitFM tracks the ISS and predicts overhead passes. It uses TLE data with SGP4 propagation, and cached orbital data supports offline tracking."
+          ],
+          "visual": 0
+        },
+        {
+          "title": "Implementation",
+          "text": [
+            "Predicted pass windows drive notifications. A separate audio pipeline supports manual recording with a five-second pre-roll buffer."
+          ],
+          "visual": 1
+        },
+        {
+          "title": "Behavior and scope",
+          "text": [
+            "The current audio sources are tones, files, or a microphone. Direct SDR reception is a planned integration, so tracking and recording should be understood as separate implemented capabilities."
+          ],
+          "visual": 2
+        }
+      ],
+      "url": "https://github.com/VedPanse/orbitfm",
+      "visuals": [
+        {
+          "title": "Cached TLE data",
+          "scene": "archive-orbitfm",
+          "explanation": "OrbitFM tracks the ISS and predicts overhead passes. It uses TLE data with SGP4 propagation, and cached orbital data supports offline tracking.",
+          "facts": [
+            [
+              "Input",
+              "Cached TLE data"
+            ],
+            [
+              "Processing",
+              "SGP4 propagation"
+            ],
+            [
+              "Output",
+              "ISS pass windows"
+            ]
+          ]
+        },
+        {
+          "title": "SGP4 propagation",
+          "scene": "archive-orbitfm",
+          "explanation": "Predicted pass windows drive notifications. A separate audio pipeline supports manual recording with a five-second pre-roll buffer.",
+          "facts": [
+            [
+              "Input",
+              "Cached TLE data"
+            ],
+            [
+              "Processing",
+              "SGP4 propagation"
+            ],
+            [
+              "Output",
+              "ISS pass windows"
+            ]
+          ]
+        },
+        {
+          "title": "ISS pass windows",
+          "scene": "archive-orbitfm",
+          "explanation": "The current audio sources are tones, files, or a microphone. Direct SDR reception is a planned integration, so tracking and recording should be understood as separate implemented capabilities.",
+          "facts": [
+            [
+              "Input",
+              "Cached TLE data"
+            ],
+            [
+              "Processing",
+              "SGP4 propagation"
+            ],
+            [
+              "Output",
+              "ISS pass windows"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "sentinel",
+      "name": "Sentinel",
+      "category": "Project",
+      "period": "",
+      "scene": "archive-sentinel",
+      "stack": [
+        "Java",
+        "Java Springboot",
+        "Python",
+        "Flask"
+      ],
+      "heading": "Semantic matching for web monitoring.",
+      "summary": "Checks web content against a query using semantic similarity, with a Java scheduler and Python inference.",
+      "chapters": [
+        {
+          "title": "Problem and context",
+          "text": [
+            "A monitoring task can be satisfied by wording that differs from the original query. Sentinel compares web content with a query through semantic similarity."
+          ],
+          "visual": 0
+        },
+        {
+          "title": "Implementation",
+          "text": [
+            "A Java scheduler manages execution and persistence. A Python inference service uses Sentence Transformers to evaluate the alignment between the query and observed content."
+          ],
+          "visual": 1
+        },
+        {
+          "title": "Behavior and scope",
+          "text": [
+            "When relevant information appears, the task can be marked complete. The architecture separates scheduling and persistence from semantic inference."
+          ],
+          "visual": 2
+        }
+      ],
+      "url": "https://github.com/VedPanse/sentinel",
+      "visuals": [
+        {
+          "title": "Query + web page",
+          "scene": "archive-sentinel",
+          "explanation": "A monitoring task can be satisfied by wording that differs from the original query. Sentinel compares web content with a query through semantic similarity.",
+          "facts": [
+            [
+              "Input",
+              "Query + web page"
+            ],
+            [
+              "Processing",
+              "Semantic similarity"
+            ],
+            [
+              "Output",
+              "Task completion"
+            ]
+          ]
+        },
+        {
+          "title": "Semantic similarity",
+          "scene": "archive-sentinel",
+          "explanation": "A Java scheduler manages execution and persistence. A Python inference service uses Sentence Transformers to evaluate the alignment between the query and observed content.",
+          "facts": [
+            [
+              "Input",
+              "Query + web page"
+            ],
+            [
+              "Processing",
+              "Semantic similarity"
+            ],
+            [
+              "Output",
+              "Task completion"
+            ]
+          ]
+        },
+        {
+          "title": "Task completion",
+          "scene": "archive-sentinel",
+          "explanation": "When relevant information appears, the task can be marked complete. The architecture separates scheduling and persistence from semantic inference.",
+          "facts": [
+            [
+              "Input",
+              "Query + web page"
+            ],
+            [
+              "Processing",
+              "Semantic similarity"
+            ],
+            [
+              "Output",
+              "Task completion"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "slug": "spuddie",
+      "name": "Spuddie",
+      "kind": "experience",
+      "category": "Agent memory systems",
+      "period": "",
+      "scene": "archive-spuddie",
+      "stack": [],
+      "heading": "Long-term memory for an AI companion.",
+      "summary": "A companion needs continuity across conversations without placing an ever-growing transcript into every prompt. I designed and implemented a long-term memory architecture for retaining useful context.",
+      "chapters": [
+        {
+          "title": "Engineering problem",
+          "text": [
+            "A companion needs continuity across conversations without placing an ever-growing transcript into every prompt. I designed and implemented a long-term memory architecture for retaining useful context."
+          ],
+          "visual": 0
+        },
+        {
+          "title": "Implementation",
+          "text": [
+            "The architecture separates episodic memories from stable profile attributes. Typed memory objects represent preferences, constraints, and ongoing projects, while retrieval considers recency, confidence, and task relevance."
+          ],
+          "visual": 1
+        },
+        {
+          "title": "Behavior and scope",
+          "text": [
+            "The retrieval path makes it possible to inspect which memories were supplied. This separates a storage error from a retrieval error and keeps irrelevant conversation out of the current context."
+          ],
+          "visual": 2
+        }
+      ],
+      "visuals": [
+        {
+          "title": "Conversation",
+          "scene": "archive-spuddie",
+          "explanation": "A companion needs continuity across conversations without placing an ever-growing transcript into every prompt. I designed and implemented a long-term memory architecture for retaining useful context.",
+          "facts": [
+            [
+              "Input",
+              "Conversation"
+            ],
+            [
+              "Processing",
+              "Typed memory"
+            ],
+            [
+              "Output",
+              "Relevant context"
+            ]
+          ]
+        },
+        {
+          "title": "Typed memory",
+          "scene": "archive-spuddie",
+          "explanation": "The architecture separates episodic memories from stable profile attributes. Typed memory objects represent preferences, constraints, and ongoing projects, while retrieval considers recency, confidence, and task relevance.",
+          "facts": [
+            [
+              "Input",
+              "Conversation"
+            ],
+            [
+              "Processing",
+              "Typed memory"
+            ],
+            [
+              "Output",
+              "Relevant context"
+            ]
+          ]
+        },
+        {
+          "title": "Relevant context",
+          "scene": "archive-spuddie",
+          "explanation": "The retrieval path makes it possible to inspect which memories were supplied. This separates a storage error from a retrieval error and keeps irrelevant conversation out of the current context.",
+          "facts": [
+            [
+              "Input",
+              "Conversation"
+            ],
+            [
+              "Processing",
+              "Typed memory"
+            ],
+            [
+              "Output",
+              "Relevant context"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "findability-sciences",
+      "name": "Findability Sciences",
+      "kind": "experience",
+      "category": "ML pipeline engineering",
+      "period": "",
+      "scene": "archive-findability-sciences",
+      "stack": [],
+      "heading": "Data validation for ML training pipelines.",
+      "summary": "I worked on data validation and outlier detection for enterprise ML training pipelines. Inconsistent upstream data can make a completed training run difficult to interpret.",
+      "chapters": [
+        {
+          "title": "Engineering problem",
+          "text": [
+            "I worked on data validation and outlier detection for enterprise ML training pipelines. Inconsistent upstream data can make a completed training run difficult to interpret."
+          ],
+          "visual": 0
+        },
+        {
+          "title": "Implementation",
+          "text": [
+            "Validation gates check schema, distributions, and sanity thresholds before training. Suspicious records follow reject or quarantine paths rather than being silently mixed into the main dataset."
+          ],
+          "visual": 1
+        },
+        {
+          "title": "Behavior and scope",
+          "text": [
+            "Quality metrics and inspectable rejected records help connect downstream model behavior to a change in its inputs. The work focused on making the training pipeline more reliable."
+          ],
+          "visual": 2
+        }
+      ],
+      "visuals": [
+        {
+          "title": "Incoming records",
+          "scene": "archive-findability-sciences",
+          "explanation": "I worked on data validation and outlier detection for enterprise ML training pipelines. Inconsistent upstream data can make a completed training run difficult to interpret.",
+          "facts": [
+            [
+              "Input",
+              "Incoming records"
+            ],
+            [
+              "Processing",
+              "Validation gates"
+            ],
+            [
+              "Output",
+              "Training data"
+            ]
+          ]
+        },
+        {
+          "title": "Validation gates",
+          "scene": "archive-findability-sciences",
+          "explanation": "Validation gates check schema, distributions, and sanity thresholds before training. Suspicious records follow reject or quarantine paths rather than being silently mixed into the main dataset.",
+          "facts": [
+            [
+              "Input",
+              "Incoming records"
+            ],
+            [
+              "Processing",
+              "Validation gates"
+            ],
+            [
+              "Output",
+              "Training data"
+            ]
+          ]
+        },
+        {
+          "title": "Training data",
+          "scene": "archive-findability-sciences",
+          "explanation": "Quality metrics and inspectable rejected records help connect downstream model behavior to a change in its inputs. The work focused on making the training pipeline more reliable.",
+          "facts": [
+            [
+              "Input",
+              "Incoming records"
+            ],
+            [
+              "Processing",
+              "Validation gates"
+            ],
+            [
+              "Output",
+              "Training data"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "venture-shares",
+      "name": "Venture Shares",
+      "kind": "experience",
+      "category": "Frontend architecture",
+      "period": "",
+      "scene": "archive-venture-shares",
+      "stack": [],
+      "heading": "Real-time market analytics dashboards.",
+      "summary": "I led frontend architecture for market analytics dashboards. Live market updates needed to reach multiple views while filters, time ranges, and selected assets remained coordinated.",
+      "chapters": [
+        {
+          "title": "Engineering problem",
+          "text": [
+            "I led frontend architecture for market analytics dashboards. Live market updates needed to reach multiple views while filters, time ranges, and selected assets remained coordinated."
+          ],
+          "visual": 0
+        },
+        {
+          "title": "Implementation",
+          "text": [
+            "The architecture separates ingestion, transformation, and presentation. Dashboard modules own local state and subscribe to the shared state relevant to them, avoiding a full-view redraw for every feed update."
+          ],
+          "visual": 1
+        },
+        {
+          "title": "Behavior and scope",
+          "text": [
+            "Component boundaries let new analytics modules join the dashboard without taking over its data-ingestion logic. The work focused on responsiveness and predictable updates under continuous incoming data."
+          ],
+          "visual": 2
+        }
+      ],
+      "visuals": [
+        {
+          "title": "Market feed",
+          "scene": "archive-venture-shares",
+          "explanation": "I led frontend architecture for market analytics dashboards. Live market updates needed to reach multiple views while filters, time ranges, and selected assets remained coordinated.",
+          "facts": [
+            [
+              "Input",
+              "Market feed"
+            ],
+            [
+              "Processing",
+              "Shared state"
+            ],
+            [
+              "Output",
+              "Dashboard modules"
+            ]
+          ]
+        },
+        {
+          "title": "Shared state",
+          "scene": "archive-venture-shares",
+          "explanation": "The architecture separates ingestion, transformation, and presentation. Dashboard modules own local state and subscribe to the shared state relevant to them, avoiding a full-view redraw for every feed update.",
+          "facts": [
+            [
+              "Input",
+              "Market feed"
+            ],
+            [
+              "Processing",
+              "Shared state"
+            ],
+            [
+              "Output",
+              "Dashboard modules"
+            ]
+          ]
+        },
+        {
+          "title": "Dashboard modules",
+          "scene": "archive-venture-shares",
+          "explanation": "Component boundaries let new analytics modules join the dashboard without taking over its data-ingestion logic. The work focused on responsiveness and predictable updates under continuous incoming data.",
+          "facts": [
+            [
+              "Input",
+              "Market feed"
+            ],
+            [
+              "Processing",
+              "Shared state"
+            ],
+            [
+              "Output",
+              "Dashboard modules"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

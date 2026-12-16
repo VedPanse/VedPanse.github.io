@@ -3,3 +3,5 @@
 secure-blogs/**/*.md
 secure-blogs/**/.password
 secure-blogs/**/.password.*
+
+.taste-skill/

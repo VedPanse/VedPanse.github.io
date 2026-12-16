@@ -1,0 +1,26 @@
+SYSTEMS ATLAS — PROPOSED SCROLL DIRECTION
+
+Status: visual exploration only. These images are concept mockups and sequential still keyframes, not implemented animations. Generated body copy and architectural drawings remain illustrative; actual implementation must use verified project details. No site files changed or deployed for this exploration.
+
+Core narrative
+Making heavy software run on limited compute. The recurring visual protagonist is a cobalt workload tile, rather than an aircraft. Memory, scheduling, latency, hardware mapping and recovery connect the work. Falcon Eye is one equal project chapter. The person also has research, writing, cricket and curiosity outside these projects.
+
+Homepage sequence
+1. Introduction: scattered workload blocks sit above a visibly finite memory grid and a small processor. The identity is Ved Panse, not Falcon Eye.
+2. Memory: work splits into tiles. A tile enters an available slot and a previous tile leaves; the physical memory grid stays the same size. This is a conceptual explanation of constraints, not an unverified memory benchmark.
+3. BHive: the same workload follows a route toward different hardware silhouettes. Present portable execution as the question being explored, not a completed universal hardware backend. The verified bring-up milestone is TF-A, U-Boot, Bao and a bare-metal guest.
+4. Shardwise: work moves through a DAG. A worker dims and the task reroutes toward another worker. Use this as a conceptual architecture story; do not imply measured recovery latency or throughput.
+5. Apple and Falcon Eye: keystroke/context retrieval and nearby terrain-tile loading illustrate bounded latency and data locality. A small aircraft moves along a short terrain route only in the Falcon Eye scene. Its route highlights needed tiles; trailing tiles clear. No aircraft cursor or airplane motif elsewhere.
+6. Settle: the visual rests and the visitor continues naturally into research, About, writing and contact. DeepTrace's controlled negative result remains explicit. Personal material is not hidden behind animation.
+
+Desktop behavior
+Use native document scrolling. Let text chapters scroll while a bounded right-hand SVG stage stays sticky within the relevant chapter group. Scrolling scrubs a small number of transforms, stroke offsets and tile states; reverse scrolling reverses the illustration. No wheel interception, forced scroll velocity, full-page slide snapping, or fixed overlay that obscures reading. Storyboard percentages indicate conceptual sequence, not fixed implementation scroll distances. Keep persistent text, links and navigation usable during every frame.
+
+Mobile behavior
+Single-column chapters with their own compact drawings between text. No long pinned scroll trap. Use short, gentle state changes and preserve ordinary touch scrolling. Do not shrink a desktop technical plate until its labels are unreadable. The mobile image is a layout direction; its remaining inherited display-plate icon in the hero should become an abstract execution/result tile during implementation, rather than a Falcon Eye display.
+
+Reduced motion and performance
+Each chapter shows a meaningful static illustration with the complete text. Motion explains the system but is never required to access it. Prefer SVG and restrained transforms; avoid a continuous WebGL scene, imported video, or a heavy 3D engine for these line drawings. Stop unnecessary work when the stage is outside the viewport. The website should itself reflect the limited-compute story.
+
+Website family
+Shared wordmark/nav, serif heading scale, monospaced metadata, hairline rules, cobalt and white palette. Templates shown: project index, BHive case study, Shardwise case study, research index, About and writing/article reader. Other project and article routes reuse these templates with verified content and their own relevant illustrations. These are design specimens, not claims that every route has already been individually designed or implemented.

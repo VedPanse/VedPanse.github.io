@@ -2,26 +2,27 @@
   {
     "tabLabel": "Apple",
     "title": "Apple",
-    "description": "Built cross-app context retention infrastructure in Objective-C and Swift, enabling context-aware keyboard suggestions and actions through XPC-based daemons.",
+    "description": "Worked in Swift and Objective-C on an on-device context engine for Smart Autocomplete and Actions, including request prioritization, cancellation, and context lifetime. Also shipped keyboard fixes for iPhone and iPad.",
     "stats": [
       {
-        "value": "~2 sec",
-        "label": "end-to-end latency"
+        "value": "60–80 ms",
+        "label": "response budget for the suggestion pipeline"
       },
       {
-        "value": "Cross-App",
-        "label": "context retention for keyboard intelligence"
+        "value": "On-device",
+        "label": "context storage, retrieval, and eviction"
       }
     ],
     "visual": {
       "label": "Apple",
       "meta": "Systems for AI / Keyboard Infrastructure"
-    }
+    },
+    "ctaText": "Read about Apple"
   },
   {
     "tabLabel": "Falcon Eye",
     "title": "Falcon Eye",
-    "description": "Architected and optimized a real-time synthetic vision stack for low-visibility flight, delivering deterministic 3D terrain reconstruction on constrained avionics hardware.",
+    "description": "Co-founded an aircraft synthetic-vision project and built terrain compression and tiling for offline rendering at 30 FPS on an STM32H745I-DISCO board.",
     "stats": [
       {
         "value": "$1.2M",
@@ -33,7 +34,7 @@
       }
     ],
     "workPostSlug": "falcon-eye-synthetic-vision",
-    "ctaText": "See how Falcon Eye turned simulation-grade rendering into certifiable flight software",
+    "ctaText": "Read about Falcon Eye",
     "visual": {
       "label": "Falcon Eye",
       "meta": "Synthetic Vision / Avionics Systems"
@@ -54,7 +55,7 @@
       }
     ],
     "workPostSlug": "spuddie-memory-architecture",
-    "ctaText": "Explore the memory architecture behind persistent AI companions",
+    "ctaText": "Read about Spuddie",
     "visual": {
       "label": "Spuddie",
       "meta": "Agent Memory Systems"
@@ -75,7 +76,7 @@
       }
     ],
     "workPostSlug": "findability-ml-reliability",
-    "ctaText": "See how production ML pipelines were stabilized under noisy data conditions",
+    "ctaText": "Read about Findability Sciences",
     "visual": {
       "label": "Findability",
       "meta": "Enterprise Machine Learning"
@@ -96,7 +97,7 @@
       }
     ],
     "workPostSlug": "venture-shares-realtime-dashboards",
-    "ctaText": "Read how production-grade financial dashboards were architected and shipped",
+    "ctaText": "Read about Venture Shares",
     "visual": {
       "label": "Venture Shares",
       "meta": "Financial Systems Engineering"
