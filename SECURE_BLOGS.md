@@ -11,13 +11,13 @@ Those `.md` files are ignored by git. Do not commit plaintext secure blogs to th
 Generate encrypted public payloads with:
 
 ```sh
-SECURE_BLOG_PASSWORD='your vault password' node scripts/encrypt-secure-blogs.mjs
+SECURE_BLOG_PASSWORD='your vault password' cargo run --locked --release --bin site -- encrypt
 ```
 
 For a per-vault password, use the vault-specific environment variable:
 
 ```sh
-SECURE_BLOG_PASSWORD_COMPANY_ALPHA='your vault password' node scripts/encrypt-secure-blogs.mjs
+SECURE_BLOG_PASSWORD_COMPANY_ALPHA='your vault password' cargo run --locked --release --bin site -- encrypt
 ```
 
 That encrypts `secure-blogs/company-alpha/*.md` into:

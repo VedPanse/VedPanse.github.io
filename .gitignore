@@ -5,3 +5,5 @@ secure-blogs/**/.password
 secure-blogs/**/.password.*
 
 .taste-skill/
+
+/target/

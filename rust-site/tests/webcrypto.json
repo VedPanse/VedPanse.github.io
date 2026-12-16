@@ -1,0 +1,10 @@
+{
+  "alg": "AES-256-GCM",
+  "kdf": {
+    "name": "PBKDF2-SHA256",
+    "salt": "AAECAwQFBgcICQoLDA0ODw==",
+    "iterations": 1000
+  },
+  "iv": "EBESExQVFhcYGRob",
+  "ciphertext": "WvUrDBcTbLgAyvGhpEHkE7CQBYYGPl58+P/sgVRG7wTuptFfE/IBk/JiLAvFa/zXMJxmVkVOP952F/CiK2pX8w=="
+}

@@ -1,0 +1,32 @@
+[package]
+name = "ved-site"
+version = "0.1.0"
+edition = "2024"
+build = "build.rs"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "site"
+path = "src/bin/site.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+regex = { version = "1", default-features = false, features = ["std", "perf", "unicode-perl", "unicode-case"] }
+base64 = "0.22"
+aes-gcm = { version = "0.10", default-features = false, features = ["aes", "alloc"] }
+pbkdf2 = "0.12"
+sha2 = "0.10"
+unicode-normalization = "0.1"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = "=0.2.114"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+console_error_panic_hook = "0.1"
+web-sys = { version = "0.3", features = ["Window", "Document", "Element", "HtmlElement", "Node", "NodeList", "DomTokenList", "CssStyleDeclaration", "Event", "EventTarget", "KeyboardEvent", "MouseEvent", "MediaQueryList", "DomRect", "SvgGeometryElement", "SvgPathElement", "DomPoint", "Location", "UrlSearchParams", "HtmlInputElement", "HtmlButtonElement", "HtmlFormElement", "Navigator", "Clipboard", "Response", "Request", "RequestInit", "RequestCache", "Performance", "console"] }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+getrandom = "0.2"
