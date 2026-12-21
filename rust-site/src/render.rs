@@ -15,7 +15,7 @@ pub fn illustration(kind: &str, id: &str) -> String {
 }
 pub fn link(href: &str, text: &str, class: &str) -> String {
     format!(
-        r#"<a class="{class}" href="{}">{} <span aria-hidden="true">↗</span></a>"#,
+        r#"<a class="{class}" href="{}">{} <span aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" focusable="false" style="vertical-align:-0.125em"><path d="M3 13 13 3M4 3h9v9"/></svg></span></a>"#,
         e(href),
         text
     )
@@ -253,7 +253,7 @@ pub fn detail(p: &Value, research: bool) -> String {
 }
 pub fn record_row(p: &Value) -> String {
     format!(
-        r#"<article class="work-list-row"><div>{}<h2><a href="{}">{}</a></h2>{}<p class="meta">{}</p></div><p>{}</p><a class="row-arrow" href="{}" aria-label="Read about {}"><span aria-hidden="true">↗</span></a></article>"#,
+        r#"<article class="work-list-row"><div>{}<h2><a href="{}">{}</a></h2>{}<p class="meta">{}</p></div><p>{}</p><a class="row-arrow" href="{}" aria-label="Read about {}"><span aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" focusable="false" style="vertical-align:-0.125em"><path d="M3 13 13 3M4 3h9v9"/></svg></span></a></article>"#,
         stack(p),
         record_url(p, false),
         e(s(p, "name")),
@@ -278,7 +278,7 @@ pub fn article_row(p: &Value, base: &str) -> String {
         _ => s(p, "excerpt"),
     };
     format!(
-        r#"<a class="article-row" href="/{base}.html?post={}"><div><p class="eyebrow">{}</p><h3>{}</h3></div><p>{}</p><span class="row-arrow" aria-hidden="true">↗</span></a>"#,
+        r#"<a class="article-row" href="/{base}.html?post={}"><div><p class="eyebrow">{}</p><h3>{}</h3></div><p>{}</p><span class="row-arrow" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" focusable="false" style="vertical-align:-0.125em"><path d="M3 13 13 3M4 3h9v9"/></svg></span></a>"#,
         e(s(p, "slug")),
         e(if s(p, "kind").is_empty() {
             "Writing"
