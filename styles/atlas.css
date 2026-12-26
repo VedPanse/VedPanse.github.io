@@ -1067,12 +1067,30 @@ video {
   align-items: center;
 }
 .not-found {
-  padding-block: 120px 160px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.83fr) minmax(0, 1.17fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 88px);
+  min-height: min(80svh, 760px);
+  padding-block: clamp(64px, 8vw, 120px);
+}
+.not-found .eyebrow {
+  color: var(--blue);
+}
+.not-found h1 {
+  margin-block: 22px;
+  font-size: clamp(76px, 8.5vw, 130px);
+  line-height: .93;
+  letter-spacing: -.06em;
+}
+.not-found-copy > p:last-of-type {
+  font-size: clamp(20px, 2vw, 26px);
 }
 .not-found-links {
   display: flex;
-  gap: 40px;
-  margin-top: 30px;
+  flex-wrap: wrap;
+  gap: 0 28px;
+  margin-top: 18px;
 }
 @media (min-width: 1600px) {
   .hero-grid {
@@ -1957,11 +1975,10 @@ video {
     font-size: 15px;
   }
   .not-found {
-    padding-block: 80px 100px;
-  }
-  .not-found-links {
-    flex-wrap: wrap;
-    gap: 10px 25px;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    min-height: 0;
+    padding-block: 48px;
   }
 }
 @media (max-width: 360px) {
@@ -1995,10 +2012,11 @@ video {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .hero-copy h1 {
+  .hero-copy h1,
+  .not-found-copy {
     animation: hero-enter 650ms var(--ease) both;
   }
-  .hero-copy h2 {
+  .hero-intro {
     animation: hero-enter 650ms 100ms var(--ease) both;
   }
   .hero-figure {

@@ -56,6 +56,7 @@ pub fn page(
     home: bool,
     class: &str,
     version: &str,
+    resume_url: &str,
 ) -> String {
     let mut head = include_str!("../templates/head.html")
         .replace("@@TITLE@@", &e(title))
@@ -76,10 +77,11 @@ pub fn page(
             header = header.replace(&format!("href=\"#{id}\""), &format!("href=\"{href}\""));
         }
     }
+    let footer = include_str!("../templates/footer.html");
     format!(
-        r#"<!doctype html><html lang="en" data-type="software"><head>{head}</head><body class="{class}">{header}<main id="main">{body}</main>{}<script type="module" src="/wasm/ved_site.js?v={version}"></script></body></html>"#,
-        include_str!("../templates/footer.html")
+        r#"<!doctype html><html lang="en" data-type="software"><head>{head}</head><body class="{class}">{header}<main id="main">{body}</main>{footer}<script type="module" src="/wasm/ved_site.js?v={version}"></script></body></html>"#
     )
+    .replace("@@RESUME_URL@@", &e(resume_url))
 }
 pub fn story(records: &[Value], group: &str, research: bool) -> String {
     let mut chapters = String::new();

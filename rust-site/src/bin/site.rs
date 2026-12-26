@@ -47,8 +47,16 @@ fn build() {
     let archive = read("data/archive-stories.json");
     let blogs = read("data/blogs/feed.json");
     let description = s(&site, "description");
+    let resume_url = site["resume"].as_str().expect("missing résumé URL");
+    write(
+        "cv/index.html",
+        &include_str!("../../templates/cv.html").replace("@@RESUME_URL@@", &escape(resume_url)),
+    );
     let publish = |path: &str, title: &str, body: &str, home: bool, class: &str, desc: &str| {
-        write(path, &page(title, desc, body, home, class, &version))
+        write(
+            path,
+            &page(title, desc, body, home, class, &version, resume_url),
+        )
     };
     publish(
         "index.html",
@@ -75,6 +83,7 @@ fn build() {
                 false,
                 "detail-page",
                 &version,
+                resume_url,
             );
             write(&path[1..], &html);
             if group == "experience"
@@ -200,6 +209,7 @@ fn build() {
                 ""
             },
             &version,
+            resume_url,
         );
         if path == "secure-blog.html" {
             html = html.replace(
