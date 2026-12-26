@@ -198,6 +198,19 @@ video {
 .text-link:hover {
   text-decoration-color: currentColor;
 }
+.text-link > span,
+.atlas-header nav a > span,
+.row-arrow > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+.text-link > span > svg,
+.atlas-header nav a > span > svg,
+.row-arrow svg {
+  display: block;
+}
 .text-link > span {
   transition: transform 150ms var(--ease);
 }
@@ -2423,7 +2436,13 @@ video {
 
 /* Keep navigation and reading graphics in separate sticky layers. */
 :root { --nav-height: 64px; }
-.atlas-header { position: sticky; top: 0; background: var(--paper); }
+.atlas-header {
+  position: sticky;
+  top: 0;
+  background: rgba(252, 252, 250, 0.65);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+}
 html { scroll-padding-top: calc(var(--nav-height) + 24px); }
 .detail-visual { top: calc(var(--nav-height) + 20px); }
 .detail-visual-frame .atlas-diagram { height: min(30svh, 320px); }
